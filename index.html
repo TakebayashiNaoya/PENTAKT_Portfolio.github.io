@@ -623,6 +623,11 @@ details > summary:hover {
     background: linear-gradient(135deg, #b3d8f5, #cfe9ff);
 }
 
+details.feature > *:not(summary) {
+    margin-left: 24px;
+    margin-right: 24px;
+}
+
 details > ul {
     padding: 14px 26px;
     margin: 0;
@@ -665,7 +670,7 @@ p > a[href*="%E7%9B%AE%E6%AC%A1"]:hover {
  <img src="Assets/PENTAKT.png" width="600">
 <hr>
 <p>説明資料：https://takebayashinaoya.github.io/PENTAKT_Portfolio.github.io/<br>
-紹介動画：https://youtu.be/0BpBAXA8obM?si=zHEJdHoWoKM-CmD1<br>
+紹介動画：https://youtu.be/0BpBAXA8obM<br>
 ソースコード：https://github.com/TakebayashiNaoya/ProjectBeast</p>
 <hr>
 <h2 id="自己紹介">自己紹介</h2>
@@ -716,17 +721,7 @@ p > a[href*="%E7%9B%AE%E6%AC%A1"]:hover {
 </li>
 <li><a href="#4-%E3%82%B2%E3%83%BC%E3%83%A0%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E5%AE%9F%E8%A3%85">4. ゲームプレイシステム実装</a>
 <ul>
-<li><a href="#%E9%99%A3%E5%BD%A2%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0">陣形システム</a></li>
-<li><a href="#%E9%99%A3%E5%BD%A2%E3%81%AE%E6%BC%94%E5%87%BA%E3%81%A8%E3%81%AF%E3%81%90%E3%82%8C%E3%81%9F%E5%AD%90%E3%81%AE%E8%BF%8E%E3%81%88">陣形の演出とはぐれた子の迎え</a></li>
-<li><a href="#%E9%99%A3%E5%BD%A2ui">陣形UI</a></li>
-<li><a href="#%E3%82%B7%E3%83%A3%E3%83%81%E6%B5%B7%E3%81%A0%E3%81%91%E3%82%92%E6%B3%B3%E3%81%90%E6%95%B5">シャチ（海だけを泳ぐ敵）</a></li>
-<li><a href="#%E6%95%B5%E3%81%AE%E5%9B%9E%E3%82%8A%E8%BE%BC%E3%81%BF%E6%AD%A3%E9%9D%A2%E3%81%8B%E3%82%89%E8%A5%B2%E3%82%8F%E3%81%9B%E3%82%8B">敵の回り込み（正面から襲わせる）</a></li>
-<li><a href="#%E8%87%AA%E5%8B%95%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89">自動スライド</a></li>
-<li><a href="#%E3%83%AC%E3%83%99%E3%83%AB%E3%82%A2%E3%83%83%E3%83%97%E6%BC%94%E5%87%BA">レベルアップ演出</a></li>
-<li><a href="#%E3%83%95%E3%82%A3%E3%83%BC%E3%83%90%E3%83%BC%E3%82%BF%E3%82%A4%E3%83%A0">フィーバータイム</a></li>
-<li><a href="#%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%AB%E3%83%A1%E3%83%A9%E8%BA%8D%E5%8B%95%E6%84%9F%E3%81%A8%E9%85%94%E3%81%84%E5%AF%BE%E7%AD%96">ゲームカメラ（躍動感と酔い対策）</a></li>
-<li><a href="#%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E9%81%B8%E6%8A%9E%E3%81%AE%E6%B1%BA%E5%AE%9A%E6%BC%94%E5%87%BA">ステージ選択の決定演出</a></li>
-<li><a href="#%E5%AD%90%E3%83%9A%E3%83%B3%E3%82%AE%E3%83%B3%E3%81%AE%E5%AF%9F%E7%9F%A5%E8%A6%96%E7%95%8C%E3%81%A8%E9%9F%B3">子ペンギンの察知（視界と音）</a></li>
+<li><a href="#%E6%A9%9F%E8%83%BD%E4%B8%80%E8%A6%A7">機能一覧</a></li>
 <li><a href="#%E7%B5%8C%E8%B7%AF%E6%8E%A2%E7%B4%A2%E6%AD%A9%E8%A1%8C%E5%8F%AF%E5%90%A6%E3%82%B0%E3%83%AA%E3%83%83%E3%83%89%E3%81%A8%E3%83%95%E3%83%AD%E3%83%BC%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%83%89">経路探索（歩行可否グリッドとフローフィールド）</a></li>
 </ul>
 </li>
@@ -743,14 +738,7 @@ p > a[href*="%E7%9B%AE%E6%AC%A1"]:hover {
 <li><a href="#6-%E9%96%8B%E7%99%BA%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9%E3%83%9C%E3%83%84%E6%A1%88">6. 開発プロセス・ボツ案</a>
 <ul>
 <li><a href="#%E6%9C%AA%E4%BD%BF%E7%94%A8%E6%A9%9F%E8%83%BD">未使用機能</a></li>
-<li><a href="#%E9%81%8A%E3%81%B3%E3%82%92%E7%B5%9E%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AB%E5%89%8A%E9%99%A4%E3%81%97%E3%81%9F%E6%A9%9F%E8%83%BD">遊びを絞るために削除した機能</a>
-<ul>
-<li><a href="#%E3%82%A6%E3%83%AB%E3%83%88%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0">ウルトシステム</a></li>
-<li><a href="#%E3%82%B5%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9%E5%B0%8F%E7%AA%93%E6%8F%8F%E7%94%BB">サブカメラ（小窓描画）</a></li>
-<li><a href="#%E5%8D%B1%E9%99%BA%E7%9F%A2%E5%8D%B0ui">危険矢印UI</a></li>
-<li><a href="#%E5%88%9D%E5%9B%9E%E6%93%8D%E4%BD%9C%E3%83%92%E3%83%B3%E3%83%88">初回操作ヒント</a></li>
-</ul>
-</li>
+<li><a href="#%E9%81%8A%E3%81%B3%E3%82%92%E7%B5%9E%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AB%E5%89%8A%E9%99%A4%E3%81%97%E3%81%9F%E6%A9%9F%E8%83%BD">遊びを絞るために削除した機能</a></li>
 <li><a href="#%E3%83%9C%E3%83%84%E3%81%AB%E3%81%97%E3%81%9F%E6%A9%9F%E8%83%BD">ボツにした機能</a></li>
 </ul>
 </li>
@@ -777,10 +765,6 @@ p > a[href*="%E7%9B%AE%E6%AC%A1"]:hover {
 <tr>
 <td>製作期間</td>
 <td>2026年2月～2026年11月</td>
-</tr>
-<tr>
-<td>受賞</td>
-<td>U-22 プログラミング・コンテスト2026 経済産業省 商務情報政策局長賞</td>
 </tr>
 <tr>
 <td>ゲームジャンル</td>
@@ -812,13 +796,13 @@ p > a[href*="%E7%9B%AE%E6%AC%A1"]:hover {
 </tr>
 <tr>
 <td>YouTube URL</td>
-<td><a href="https://youtu.be/rVx5o2Aue9Y">https://youtu.be/rVx5o2Aue9Y</a></td>
+<td><a href="https://youtu.be/0BpBAXA8obM">https://youtu.be/0BpBAXA8obM</a></td>
 </tr>
 </tbody>
 </table>
 <h3 id="受賞">受賞</h3>
-<p>本作「ぺんたくと」は、U-22 プログラミング・コンテスト2026で<strong>経済産業省 商務情報政策局長賞</strong>を受賞しました。</p>
-<p><img src="Assets/U22.jpg" width="600"></p>
+<p>本作は、U-22 プログラミング・コンテスト2026で<strong>経済産業省 商務情報政策局長賞</strong>を受賞しました。</p>
+ <img src="Assets/U22.jpg" width="600">
 <h3 id="ゲーム内容">ゲーム内容</h3>
 <p>親ペンギンを操作し、制限時間内に子ペンギンを集め、シロクマやシャチから守りながらアチーブメントを達成して、ハイスコアを狙うゲームです。<br>
 個性的な子ペンギンたちに、煩わしさや可愛らしさを感じられるゲームを目指しました。</p>
@@ -1174,98 +1158,96 @@ p > a[href*="%E7%9B%AE%E6%AC%A1"]:hover {
 <hr>
 <h2 id="2-physics実装">2. Physics実装</h2>
 <h3 id="ghostbody">GhostBody</h3>
-<p>BulletPhysicsには、物理的に押し返さず重なりだけを検知する <code>btGhostObject</code> という仕組みがあります。<br>
-攻撃のダメージ判定や敵の索敵範囲など、<strong>「すり抜けるが、接触だけ検知したい」</strong> 処理にはこれが適しています。<br>
-しかし <code>btGhostObject</code> をゲームコードから直接扱うと、生成・破棄のタイミング管理や衝突属性のフィルタリング、判定後の通知といった処理をすべてバラバラに書く必要があり、コードが煩雑になることがわかりました。<br>
-そこで <code>btGhostObject</code> をラップし、これらをまとめて管理する <strong><code>GhostBody</code></strong> システムを自作しました。<br>
-また、<code>GhostBody</code> の形状として使用している <code>CapsuleCollider</code> / <code>BoxCollider</code> / <code>SphereCollider</code> / <code>MeshCollider</code> といったコライダークラスも自作していますが、これらはUnityの同名クラスを意識した命名にしています。<br>
-チームメンバーが役割をすぐに把握できるよう、あえて既存エンジンと揃えました。</p>
-<h4 id="1-bvhによる広域判定で計算量を削減">1. BVHによる広域判定で計算量を削減</h4>
  <img src="Assets/BVH.png" width="600">
-<p>すべての GhostBody 同士をO(n²)で調べると、オブジェクト数が増えたときに処理落ちしてしまいます。<br>
-そこで判定を2段階に分けました。<br>
-1段階目は 広域判定（Broadphase） で、BVH（Bounding Volume Hierarchy）の一種であるDynamic AABB Tree（btDbvt）を使って <strong>「近くにいる可能性があるペア」</strong> だけを絞り込みます。<br>
-各 GhostBody をAABBで包んでツリー構造に登録しておくことで、ツリーを再帰的に辿るだけで遠いペアをまとめて除外でき、O(n²)の総当たりを避けられます。<br>
-2段階目の詳細判定に進む前にも、両者の包含球（BoundingRadius）の半径の和と距離を比較して届いていなければ即スキップする早期リターンを挟み、重い計算が走るケースをさらに減らしています。</p>
-<h4 id="2-ビット演算による衝突属性の管理">2. ビット演算による衝突属性の管理</h4>
-<p>オブジェクトの種類が増えると「誰と誰が当たるか」の管理が煩雑になります。<br>
-これを解決するため、各 <code>GhostBody</code> に <strong>Attribute</strong>（自分の種別）と <strong>Mask</strong>（当たりたい相手の種別）をビットフラグで持たせました。<br>
-<code>(a-&gt;GetMask() &amp; b-&gt;GetAttribute()) &amp;&amp; (b-&gt;GetMask() &amp; a-&gt;GetAttribute())</code> という1行で相互フィルタリングが完結するようにし、新しい種別を追加しても既存の判定ロジックに手を加える必要がないようにしました。</p>
-<h4 id="3-ghostbodyの登録解除を自動化">3. GhostBodyの登録・解除を自動化</h4>
-<p><code>GhostBody</code> の生成タイミングと <code>GhostBodyManager</code> への登録タイミングがずれると、判定漏れやダングリングポインタの原因になります。<br>
-これを防ぐため、<strong><code>CreateCore()</code> 内で <code>GhostBodyManager::AddBody()</code> を呼んで自動登録し、デストラクタで <code>RemoveBody()</code> を呼んで自動解除</strong>する設計にしました。<br>
-形状データも <code>std::unique_ptr&lt;IGhostShape&gt;</code> で保持し、形状を差し替えた際の古いメモリ解放も自動で行われるようにしました。</p>
-<h4 id="4-判定と後処理の分離">4. 判定と後処理の分離</h4>
-<p>衝突判定のループ内でダメージ処理や座標変更を直接行うと、同一フレームで複数回ヒットが検出された際に処理の二重適用が起きるリスクがあります。<br>
-そこで <code>GhostBodyManager</code> 内では<strong>当たったペアの情報をコールバック（<code>registerPairCallback_</code>）として外部に通知するだけ</strong>にとどめ、具体的な後処理は呼び出し側で行う設計にしました。<br>
-これにより判定フェーズと処理フェーズを明確に分離し、順序依存のバグが起きにくくしました。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="charactercontroller">CharacterController</h3>
-<p>キャラクターが壁や床と正しく衝突しながら移動できるよう、<strong><code>CharacterController</code></strong> を自作しました。<br>
-なお、<code>CharacterController</code> や内部で使用している <code>CapsuleCollider</code> / <code>RigidBody</code> / <code>RaycastHit</code> といったクラス名は、Unityの同名クラスを意識した命名にしています。チームメンバーがUnityの知識を持っていることが多いため、役割をすぐに把握できるよう、あえて既存エンジンと揃えました。<br>
-カプセル形状のコライダーと <code>btRigidBody</code> を組み合わせて物理空間に参加させており、移動の解決はすべて自前のロジックで行っています。</p>
-<h4 id="xz移動壁沿いスライド">XZ移動：壁沿いスライド</h4>
- <img src="Assets/WallKick.gif" width="600">
-<p>XZ平面の移動では、<strong>Sweep Test</strong>（形状を空間上でスライドさせてどこで衝突するかを調べる処理）を使って壁との接触を検出します。<br>
-壁に当たった場合は、移動ベクトルから壁の法線方向の成分を打ち消すことで、<strong>壁に沿ってスムーズに滑る</strong>動きを実現しています。<br>
-また、コーナーに挟まってキャラクターがスタックしないよう、この処理を複数回繰り返す<strong>反復スライディング解決</strong>を採用しています。</p>
-<h4 id="y移動重力接地海面追従">Y移動：重力・接地・海面追従</h4>
-<p>垂直方向は毎フレーム重力加速度を加算し、下向きにスイープテストを行うことで床への接地を判定します。<br>
-同様に上向きのスイープテストで天井との衝突も検出しており、上昇中に天井へ当たると垂直速度がリセットされます。<br>
-また、<code>SetSeaLevel()</code> で海面の高さを渡すことで、<strong>キャラクターが海面より下に沈まない</strong>ようにしています。<br>
-泳ぎ状態に切り替わると重力をOFFにし、波面の高さに追従する動きへとシームレスに切り替わります。</p>
-<h4 id="テレポート対応">テレポート対応</h4>
-<p><code>RequestTeleport()</code> を呼ぶと、次の <code>Execute()</code> で<strong>衝突判定を一切行わずに目標座標へ瞬間移動</strong>します。<br>
-これにより、ステージの切り替えやリスポーン処理など、強制的に座標を変えたい場面でも安全に対応できるようにしました。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h2 id="3-グラフィックスレンダリング実装">3. グラフィックス・レンダリング実装</h2>
-<h3 id="レンダリングパイプライン">レンダリングパイプライン</h3>
-<h4 id="フォワードレンダリング">フォワードレンダリング</h4>
-<p>まず最初にフォワードレンダリングのみで実装しました。<br>
-しかし、ライトの数が増えると、画面に映っていないピクセルに対してもライティング計算が走るため、<br>
-<strong>将来的にライトが増えた際に処理が重くなる</strong>という問題がありました。<br>
-それを解決するために、後述するディファードレンダリングも実装しました。<br>
-また、フォワードとディファードを両方実装することで<strong>それぞれの特性を比較・理解する</strong>という学習目的もありました。</p>
-<h4 id="ディファードレンダリング">ディファードレンダリング</h4>
-<p>フォワードレンダリングの問題を解決するため、またフォワードとの違いを学ぶため、ディファードレンダリングを実装しました。
-ディファードレンダリングでは、まずジオメトリパスで各オブジェクトの情報を <strong>GBuffer</strong> に書き込みます。</p>
+<p>攻撃判定や索敵範囲のような「すり抜けるが、接触は検知したい」判定のために、BulletPhysics の <code>btGhostObject</code> をラップした <strong><code>GhostBody</code></strong> を自作しました。直接扱うと、生成・破棄の管理や衝突のフィルタリング、通知の処理がゲームコードに散らばるためです。コライダー類は、チームが役割をすぐ把握できるよう Unity の同名クラスに名前を揃えています。</p>
 <table>
 <thead>
 <tr>
-<th>GBufferスロット</th>
-<th>内容</th>
+<th>工夫</th>
+<th>効果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>アルベド</td>
-<td>オブジェクトの色・深度</td>
+<td>BVH（btDbvt）の広域判定で近いペアだけに絞り、包含球でも早期に除外</td>
+<td>O(n²) の総当たりを回避</td>
 </tr>
 <tr>
-<td>法線</td>
-<td>ワールド空間の法線ベクトル</td>
+<td>自分の種別（Attribute）と当たる相手（Mask）をビットフラグで持つ</td>
+<td>種別を追加しても判定ロジックは変更不要</td>
 </tr>
 <tr>
-<td>メタリックスムース</td>
-<td>PBRパラメータ（metallic / smooth / ライト倍率）</td>
+<td>生成時に自動登録し、デストラクタで自動解除</td>
+<td>登録漏れとダングリングポインタを防止</td>
+</tr>
+<tr>
+<td>判定はペアを通知するだけにし、処理は呼び出し側で行う</td>
+<td>同じフレームでの二重ヒットを防止</td>
 </tr>
 </tbody>
 </table>
-<p>その後、ライティングパスでGBufferを参照して<strong>画面全体に対して1回だけ</strong>ライティング計算を行います。<br>
-これにより、将来的にライトの数が増えても処理コストが抑えられます。<br>
-メタリックスムースの枠には、もともとスペキュラーマップを入れていましたが、後述するPBRに差し換えました。</p>
-<h4 id="フォワードディファード-ハイブリッド構成">フォワード＋ディファード ハイブリッド構成</h4>
-<p>ディファードレンダリングには<strong>半透明オブジェクトの描画が苦手</strong>という欠点があります。<br>
-GBufferは1ピクセルにつき1つの情報しか持てないため、複数の半透明レイヤーを正しく合成できません。<br>
-そこで、以下のようなハイブリッド構成にしました。</p>
-<ul>
-<li><strong>不透明オブジェクト</strong> → ディファードレンダリングで描画</li>
-<li><strong>半透明オブジェクト・スカイキューブ等</strong> → フォワードレンダリングで描画</li>
-</ul>
-<p>オブジェクトはそれぞれ <code>m_deferredModelList</code> / <code>m_forwardModelList</code> に振り分けられ、描画パスが切り替わります。
-<code>SetForwardRendering(true)</code> を呼ぶことで、モデル単位でフォワード描画に切り替えることができるようにしました。</p>
+<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
+<hr>
+<h3 id="charactercontroller">CharacterController</h3>
+ <img src="Assets/WallKick.gif" width="600">
+<p>壁や床と衝突しながら移動する <strong><code>CharacterController</code></strong> を自作しました。カプセルコライダーと <code>btRigidBody</code> を使い、移動の解決は自前で行います。<code>CharacterController</code> / <code>CapsuleCollider</code> / <code>RigidBody</code> / <code>RaycastHit</code> は Unity の同名クラスに命名を揃えました。</p>
+<table>
+<thead>
+<tr>
+<th>工夫</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sweep Test で壁を検出し、移動ベクトルから法線成分を打ち消す反復スライディング解決</td>
+<td>壁沿いに滑り、コーナーでもスタックしない</td>
+</tr>
+<tr>
+<td>重力を毎フレーム加算し、上下のスイープテストで接地と天井衝突を判定</td>
+<td>接地・天井衝突を安定して判定</td>
+</tr>
+<tr>
+<td><code>SetSeaLevel()</code> で海面より下に沈まないようにし、泳ぎ状態では重力をOFFにして波面の高さに追従</td>
+<td>海面に浮かぶ・泳ぐ動きを実現</td>
+</tr>
+<tr>
+<td><code>RequestTeleport()</code> で、次の <code>Execute()</code> に衝突判定なしで目標座標へ移動</td>
+<td>ステージ切り替えやリスポーンに使用</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
+<hr>
+<h2 id="3-グラフィックスレンダリング実装">3. グラフィックス・レンダリング実装</h2>
+<h3 id="レンダリングパイプライン">レンダリングパイプライン</h3>
+<p>最初はフォワードのみで実装しましたが、ライトが増えると重くなる問題がありました。解決と比較学習のためにディファードも実装し、最終的に <strong>フォワード＋ディファードのハイブリッド構成</strong> にしました。</p>
+<table>
+<thead>
+<tr>
+<th>工夫</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GBuffer（アルベド・法線・メタリックスムース）に情報を書き込み、ライティングを画面全体で1回だけ計算</td>
+<td>ライトが増えても重くなりにくい</td>
+</tr>
+<tr>
+<td>GBuffer のメタリックスムースの枠を、スペキュラーマップから PBR 用（metallic / smooth / ライト倍率）に差し替え</td>
+<td>ディファードでも PBR を扱える</td>
+</tr>
+<tr>
+<td>不透明はディファード、半透明・スカイキューブ等はフォワードで描画</td>
+<td>GBuffer は1ピクセル1情報で半透明を重ねられない問題を回避</td>
+</tr>
+<tr>
+<td><code>SetForwardRendering(true)</code> でモデル単位にフォワードへ切り替え</td>
+<td>描画経路をモデルごとに選べる</td>
+</tr>
+</tbody>
+</table>
 <p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
 <hr>
 <h3 id="pbrレンダリング">PBRレンダリング</h3>
@@ -1283,167 +1265,97 @@ GBufferは1ピクセルにつき1つの情報しか持てないため、複数�
 </tr>
 </tbody>
 </table>
-<p>見た目のクオリティを上げるため、<strong>PBR（物理ベースレンダリング）</strong> を実装しました。</p>
-<p>PBRは現実の光の物理法則に基づいてライティングを計算する手法です。<br>
-金属・非金属の質感を統一されたパラメータで表現できるため、リアルな見た目を実現することができました。</p>
-<p>実装には以下のモデルを使用しています。</p>
-<ul>
-<li><strong>拡散反射</strong>：正規化Lambertモデル + フレネル補正による拡散反射量の調整</li>
-<li><strong>鏡面反射</strong>：Cook-Torranceモデル（GGX法線分布・幾何減衰・フレネル反射）</li>
-<li><strong>パラメータ</strong>：metallic（金属度）/ smooth（滑らかさ）をGBufferに書き込み、ディファードライティングパスでまとめて計算</li>
-</ul>
-<p>また、モデルごとに <code>PBRParam</code> を設定することで、ディレクションライト強度・環境光強度・metallicオフセット・smoothオフセットを個別に調整できるようにしました。
-jsonを用いることで、プログラマー以外の方でも簡単に調整できるようにしています。</p>
-<pre class="hljs"><code><div>[
-  {
-    <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Dummy&quot;</span>,
-    <span class="hljs-string">&quot;comment1&quot;</span>: <span class="hljs-string">&quot;dirLightScale(0.0〜∞): ディレクションライト強度倍率 （直接光が完全に消える（影側と同じ明るさになる）、1.0：デフォルト（SceneLightで設定した色そのまま）、2.0以上：白飛びに注意）&quot;</span>,
-    <span class="hljs-string">&quot;dirLightScale&quot;</span>: <span class="hljs-number">1.0</span>,
-    <span class="hljs-string">&quot;comment2&quot;</span>: <span class="hljs-string">&quot;ambientScale(0.0〜∞): 環境光強度倍率 （0.0：環境光なし（影側が真っ黒になる）、1.0：デフォルト、大きくするほど：影側が明るくなりフラットな見た目に近づく）&quot;</span>,
-    <span class="hljs-string">&quot;ambientScale&quot;</span>: <span class="hljs-number">1.0</span>,
-    <span class="hljs-string">&quot;comment3&quot;</span>: <span class="hljs-string">&quot;metallicOffset(-1.0〜1.0): メタリックオフセット （低いほど：非金属的になり、鏡面反射が白に近づく、0.0：デフォルト、高いほど：金属的な見た目になり、鏡面反射がアルベドカラーに近づく）&quot;</span>,
-    <span class="hljs-string">&quot;metallicOffset&quot;</span>: <span class="hljs-number">0.0</span>,
-    <span class="hljs-string">&quot;comment4&quot;</span>: <span class="hljs-string">&quot;smoothOffset(-1.0〜1.0): スムーズオフセット （低いほど：表面が粗くなり拡散反射が支配的になる（雪・布的）、0.0：デフォルト、高いほど：表面が滑らかになり鏡面反射が鋭くなる（金属・水面的））&quot;</span>,
-    <span class="hljs-string">&quot;smoothOffset&quot;</span>: <span class="hljs-number">0.0</span>
-  },
-  {
-    <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;igloo&quot;</span>,
-    <span class="hljs-string">&quot;dirLightScale&quot;</span>: <span class="hljs-number">0.5</span>,
-    <span class="hljs-string">&quot;ambientScale&quot;</span>: <span class="hljs-number">1.5</span>,
-    <span class="hljs-string">&quot;metallicOffset&quot;</span>: <span class="hljs-number">1.0</span>,
-    <span class="hljs-string">&quot;smoothOffset&quot;</span>: <span class="hljs-number">1.0</span>
-  }
-]
-</div></code></pre>
+<p>見た目の質を上げるため、<strong>PBR（物理ベースレンダリング）</strong> を実装しました。</p>
+<table>
+<thead>
+<tr>
+<th>工夫</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拡散反射に正規化Lambert + フレネル補正</td>
+<td>物理的に自然な拡散反射</td>
+</tr>
+<tr>
+<td>鏡面反射に Cook-Torrance（GGX法線分布・幾何減衰・フレネル反射）</td>
+<td>材質ごとのハイライトを表現</td>
+</tr>
+<tr>
+<td>モデルごとの <code>PBRParam</code>（dirLightScale / ambientScale / metallicOffset / smoothOffset）を json で設定</td>
+<td>プログラマー以外も見た目を調整できる</td>
+</tr>
+</tbody>
+</table>
 <p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
 <hr>
 <h3 id="シャドウカスケードシャドウマップ">シャドウ（カスケードシャドウマップ）</h3>
-<p>影がないとオブジェクトが地面から浮いて見えてしまうため、<strong>カスケードシャドウマップ（CSM）</strong> を実装しました。<br>
-ディレクションライトから見た深度をシャドウマップに書き込んでおき、ライティング時にその深度と比較することで、光が遮られているピクセルを判定します。</p>
-<h4 id="1枚のシャドウマップでは足りなかった">1枚のシャドウマップでは足りなかった</h4>
-<p>最初は1枚のシャドウマップで実装しましたが、テクセルの総数が決まっているため、<strong>「遠くまで影を出す」と「影が精細」が両立しない</strong>という問題がありました。<br>
-本作のステージは広く、影を出す距離を12000ユニットまで伸ばす必要がある一方で、そうするとプレイヤーの足元の影が階段状にガタガタになってしまいます。</p>
-<p>そこで、カメラの視錐台を距離で3分割し、区間ごとに専用のシャドウマップを持つカスケード方式にしました。<br>
-近景は狭い範囲を1枚で覆うため精細になり、遠景は粗くても画面上では小さいので目立ちません。</p>
+<p>オブジェクトが浮いて見えないよう、<strong>カスケードシャドウマップ（CSM）</strong> を実装しました。12000ユニットまで影を出すと1枚のシャドウマップでは足元の影がガタガタになったため、視錐台を距離で3分割し、区間ごとに 2048×2048 のシャドウマップを持たせています。</p>
 <table>
 <thead>
 <tr>
-<th>項目</th>
-<th>設定</th>
+<th>工夫</th>
+<th>効果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>カスケード数</td>
-<td>3</td>
+<td>分割位置は対数分割と等分割を係数で混ぜる Practical Split Scheme</td>
+<td>近景が狭すぎ・広すぎになるのを回避</td>
 </tr>
 <tr>
-<td>解像度</td>
-<td>2048×2048（1カスケードあたり）</td>
+<td>投影範囲を視錐台の外接球に合わせ、中心をワールド原点基準のライト空間で1テクセル単位に丸める</td>
+<td>カメラが回転しても影がちらつかない</td>
 </tr>
 <tr>
-<td>フォーマット</td>
-<td>R32_FLOAT（深度のみ）</td>
+<td>キャスターのカリングを球ではなく箱同士の交差で行う（描画側は <code>RenderingEngine</code>、影側は <code>ShadowMap</code>）</td>
+<td>球判定で隅のキャスターが漏れ、影が点滅する問題を解消</td>
 </tr>
 <tr>
-<td>影を出す距離</td>
-<td>12000ユニット（デバッグUIで変更可）</td>
+<td>受け手側の影判定を <code>Shadow.h</code> に共通化（ディファード・<code>Ocean.fx</code>・<code>Whirlpool.fx</code>）、3×3 PCF と深度バイアスを適用</td>
+<td>ジャギとシャドウアクネを抑制</td>
 </tr>
 <tr>
-<td>フィルタリング</td>
-<td>3×3 PCF</td>
+<td>影パス（<code>shadowMap.fx</code>）でも GBuffer パスと同じ <code>clip()</code> 判定を行う</td>
+<td>草や柵、フェード中のモデルが四角い・不透明な影を落とさない</td>
+</tr>
+<tr>
+<td>影を有効にしても差が出ない原因が環境光だったため、直接光と環境光それぞれに「影の中で残す割合」を持たせ、ImGui で実行中に調整</td>
+<td>影の濃さを狙いどおりに出せる</td>
 </tr>
 </tbody>
 </table>
-<h4 id="1-分割位置は対数分割と等分割の混合">1. 分割位置は対数分割と等分割の混合</h4>
-<p>対数分割は手前を細かく配れますが、そのままだと近景の区間が極端に狭くなりすぎます。<br>
-逆に等分割だと近景の区間が広くなりすぎて、キャラクターの影が粗くなります。<br>
-そこで両者を係数で混ぜる <strong>Practical Split Scheme</strong> を採用し、手前を細かく・奥を粗く配る配分を1つのパラメーターで調整できるようにしました。</p>
-<pre class="hljs"><code><div><span class="hljs-comment">// 0.0で等分割、1.0で完全な対数分割</span>
-<span class="hljs-keyword">constexpr</span> <span class="hljs-type">float</span> CASCADE_SPLIT_LAMBDA = <span class="hljs-number">0.85f</span>;
-
-<span class="hljs-type">const</span> <span class="hljs-type">float</span> logSplit     = nearZ * <span class="hljs-built_in">powf</span>(farZ / nearZ, p);
-<span class="hljs-type">const</span> <span class="hljs-type">float</span> uniformSplit = nearZ + (farZ - nearZ) * p;
-
-m_cascadeFarDistances[i] =
-    CASCADE_SPLIT_LAMBDA * logSplit + (<span class="hljs-number">1.0f</span> - CASCADE_SPLIT_LAMBDA) * uniformSplit;
-</div></code></pre>
-<h4 id="2-外接球テクセルスナップで影のちらつきを消す">2. 外接球＋テクセルスナップで影のちらつきを消す</h4>
-<p>各カスケードは、担当区間の視錐台に<strong>外接する球</strong>へ直交投影を合わせています。<br>
-AABBで囲むとカメラが回転するたびに覆う範囲が伸縮し、影の輪郭がちらついてしまいますが、球であればカメラが回っても大きさが変わりません。</p>
-<p>それでもカメラが移動すると、シャドウマップの升目とワールドの位置関係が毎フレームずれ、影の輪郭が細かく揺れます。<br>
-これを消すため、<strong>覆う範囲の中心をライト空間で1テクセル単位に丸める</strong>処理を入れました。<br>
-このとき丸めの基準となるライト空間はワールド原点を基準に作っています。カメラ追従の点を基準にすると物差し自体が毎フレーム動いてしまい、丸めてもちらつきが消えませんでした。</p>
-<h4 id="3-キャスターのカリングは球ではなく箱で行う">3. キャスターのカリングは「球」ではなく「箱」で行う</h4>
-<p>影を落とす側（キャスター）は、カメラの視錐台ではなく<strong>そのカスケードが覆う範囲</strong>でカリングします。<br>
-カメラから見えないオブジェクトでも、画面内へ影を落とすことがあるためです。</p>
-<p>このとき、覆う範囲を球のまま判定すると影が点滅するバグが発生しました。<br>
-直交投影が実際に覆うのは一辺 <code>半径×2</code> の正方形で、隅は中心から半径の √2 倍まで届きます。<br>
-そのため球で弾くと、受け手は影を受ける範囲なのにキャスターだけが除外され、カメラが動くたびに影が消えたり出たりしてしまいます。<br>
-キャスターのAABBをライト空間へ変換し、<strong>箱同士の交差</strong>で判定するよう修正しました。<br>
-奥行き方向については、範囲より手前（ライト側）にあるものも中へ影を落とすため、近クリップ側に取ってある余裕のぶんまで対象に含めています。</p>
-<p>同じ理由で、地形チャンクをゲーム側でカメラの視錐台カリングにかけるのもやめました。<br>
-画面外のチャンクがキャスターからも外れてしまい、カメラを回すたびに地形の影が消える不具合が出たためです。<br>
-現在は<strong>描画側のカリングは <code>RenderingEngine</code>、影側のカリングは <code>ShadowMap</code></strong> がそれぞれの範囲で行う責務分けにしています。</p>
-<h4 id="4-受け手側の処理を1つのヘッダーに集約">4. 受け手側の処理を1つのヘッダーに集約</h4>
-<p>影を受ける側はディファードライティングだけでなく、海（<code>Ocean.fx</code>）や渦潮（<code>Whirlpool.fx</code>）にも必要でした。<br>
-同じ処理を3箇所に書くと片方だけ直して見た目がずれるため、判定処理を <code>Shadow.h</code> に切り出して共通化しています。<br>
-シェーダーごとにシャドウマップとサンプラーのレジスタ番号が違うため、グローバル変数を直接参照せず引数で受け取る形にしました。</p>
-<p>判定は<strong>手前のカスケードから順に試し、範囲内に入った最初のもので確定</strong>します。<br>
-カメラからの距離でカスケードを選ぶ方式もありますが、この方式なら受け手側がカメラ座標を持っていなくても使えます。<br>
-カスケードの端はPCFの参照が範囲外へはみ出すため、少し内側で「このカスケードでは判定できない」と扱い、次のカスケードへ送るようにしています。</p>
-<p>輪郭のジャギは3×3のPCF（周囲9テクセルの平均）で緩和し、シャドウアクネ（自己遮蔽による縞模様）は深度バイアスで抑えています。</p>
-<h4 id="5-抜きフェード中のモデルが四角い影を落とさないようにする">5. 抜き・フェード中のモデルが四角い影を落とさないようにする</h4>
-<p>シャドウマップへの書き込みは深度専用シェーダー（<code>shadowMap.fx</code>）で行いますが、頂点レイアウトと定数バッファをGBufferパス（<code>RenderToGBuffer.fx</code>）と揃えることで、同じtkmモデルをそのまま流せるようにしました。スキニング・インスタンシング描画にも対応しています。</p>
-<p>このとき、<strong>GBufferパスとまったく同じ <code>clip()</code> 判定を影パスでも行う</strong>必要がありました。</p>
-<ul>
-<li><strong>アルファカットアウト</strong>：草や柵などテクスチャで抜いた部分が、四角いシルエットのまま影を落としてしまう</li>
-<li><strong>モデル単位ディザリング</strong>：フェードで消えている最中のモデルが、不透明な影を落としてしまう</li>
-</ul>
-<h4 id="6-影の濃さを決めているのは環境光だった">6. 影の濃さを決めているのは環境光だった</h4>
-<p>実装当初、影を有効にしてもほとんど見た目が変わりませんでした。<br>
-原因は環境光で、直接光を完全に遮っても影の中が環境光で埋まってしまい、トーンマップ後にはほぼ差が見えなくなっていました。</p>
-<p>そこで、直接光と環境光それぞれについて「影の中で何割残すか」を分けて持たせ、環境光にも影を掛けられるようにしました。</p>
-<table>
-<thead>
-<tr>
-<th>パラメーター</th>
-<th>内容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>影の中の直接光</td>
-<td>0.0で直接光を完全に遮る。上げるほど影が薄くなる</td>
-</tr>
-<tr>
-<td>影の中の環境光</td>
-<td>下げるほど影が濃くなる。影の見え方に最も効く</td>
-</tr>
-</tbody>
-</table>
-<p>これらの値・影を出す距離に加えて、カスケードごとの担当区間と1テクセルあたりのワールドサイズ（影の粗さの目安）も、ImGuiのデバッグUIから実行中に確認・調整できるようにしています。</p>
 <p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
 <hr>
 <h3 id="キャラクターのアウトライン">キャラクターのアウトライン</h3>
-<p>流氷原は白い氷と淡い水色の海でできているため、白黒のペンギンやシロクマが背景に溶けて見失いやすいという問題がありました。そこで、キャラクターだけに<strong>背面法線押し出し方式</strong>の輪郭線を付けて、背景から浮き上がらせています。</p>
-<h4 id="背面法線押し出し方式">背面法線押し出し方式</h4>
-<p>モデルをもう一度描き、その際に頂点を法線方向へ少し押し出したうえで<strong>前面をカリング</strong>します。すると背面だけが単色で残り、本体の外側にひとまわり大きいシルエットが見えます。これが輪郭線になります。ピクセルシェーダーは色を返すだけです。</p>
-<p>押し出しはワールド空間ではなく<strong>クリップ空間のXY方向</strong>へ行っています。ワールド空間で押し出すと、カメラから遠いキャラクターほど輪郭線が細くなって消えてしまうためです。クリップ空間で押し出したうえで <code>w</code> を掛けることで、距離によらず画面上の太さが一定になります。</p>
-<h4 id="遠距離でモデルが輪郭線に飲み込まれる問題">遠距離でモデルが輪郭線に飲み込まれる問題</h4>
-<p>ところが、画面上の太さを完全に一定にすると今度は逆の問題が出ます。遠くの小さなキャラクターでは、輪郭線の太さがモデル自体のサイズに対して相対的に大きくなりすぎ、<strong>キャラクターが真っ黒な塊に潰れて</strong>しまいます。ステージには常に数十体の子ペンギンがいるため、遠景がとくに目立ちました。</p>
-<p>そこで押し出し量に<strong>ワールド単位の上限</strong>を設け、遠距離ではその上限のほうが小さくなるようにクランプしています。</p>
-<pre class="hljs"><code><div>const float OUTLINE_MAX_WORLD_WIDTH = 6.0f;
-float widthNdc = min(outlineWidth, OUTLINE_MAX_WORLD_WIDTH * mProj._m00 / max(clipPos.w, 0.001f));
-clipPos.xy += normalize(clipNormal.xy) * widthNdc * clipPos.w;
-</div></code></pre>
-<p>近距離では指定した太さがそのまま使われ、遠距離ではワールド単位の上限側が勝って輪郭が細くなります。結果として「近くでははっきり縁取られ、遠くでは潰れない」挙動になりました。</p>
-<h4 id="スキニング対応">スキニング対応</h4>
-<p>キャラクターはアニメーションするため、スキニング用の頂点シェーダーも用意しています。こちらはスキン行列にワールド変換が含まれているので <code>mWorld</code> を掛けず、法線もスキン行列で変換します。本体の描画とまったく同じ変形を通さないと、輪郭線だけがモデルからずれてしまいます。</p>
-<h4 id="トゥーンから切り離してディファードに載せる">トゥーンから切り離してディファードに載せる</h4>
-<p>輪郭線のシェーダー自体はもともとトゥーンシェーディングの一部として実装したもので、<strong>トゥーンを有効にしないと輪郭線も使えない</strong>構造でした。しかし今作のアートスタイルにはトゥーンの陰の段差が合わず、輪郭線だけが欲しい状況でした。</p>
-<p>そこで <code>ModelRender</code> に「本体は通常のディファードで描いたまま、輪郭線だけをフォワードパスで重ね描きする」経路を追加しました。輪郭線用モデルの初期化をトゥーン経路から切り出し、レンダリングエンジン側に輪郭線専用の描画リストを持たせています。呼び出す側は <code>EnableOutline()</code> を呼ぶだけで、ライティングやポストエフェクトは通常どおり効きます。</p>
-<p>太さと色はキャラクターごとに設定でき、子ペンギンと親ペンギンは細め（0.002）の濃い紺、シロクマは体が大きいぶん少し細く（0.0018）、やや明るい紺にしています。真っ黒にすると絵本調の見た目から浮くため、背景の氷の色に寄せた紺を選びました。</p>
+<p>氷と海に溶けやすいキャラクターだけに輪郭線を付け、背景から浮かせています。法線方向へ押し出したモデルを前面カリングで再描画し、残る背面を輪郭線にする <strong>背面法線押し出し方式</strong> です。</p>
+<table>
+<thead>
+<tr>
+<th>工夫</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>押し出しをクリップ空間のXY方向で行い、<code>w</code> を掛ける</td>
+<td>遠くでも輪郭線が細く消えない</td>
+</tr>
+<tr>
+<td>押し出し量にワールド単位の上限を設定</td>
+<td>数十体いる遠景の子ペンギンが黒い塊に潰れない</td>
+</tr>
+<tr>
+<td>スキニング版の頂点シェーダーを用意（スキン行列にワールド変換を含むため <code>mWorld</code> は掛けない）</td>
+<td>アニメーション中も本体と輪郭線がずれない</td>
+</tr>
+<tr>
+<td>輪郭線だけをフォワードで重ねる経路を <code>ModelRender</code> に追加し、<code>EnableOutline()</code> だけで有効化</td>
+<td>トゥーン無効のディファード描画でも輪郭線を使える</td>
+</tr>
+</tbody>
+</table>
 <p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
 <hr>
 <h3 id="ポストエフェクトブルーム">ポストエフェクト（ブルーム）</h3>
@@ -1461,45 +1373,33 @@ clipPos.xy += normalize(clipNormal.xy) * widthNdc * clipPos.w;
 </tr>
 </tbody>
 </table>
-<p>見た目のクオリティをさらに上げるため、<strong>ブルーム</strong>を実装しました。<br>
-これにより、海の鏡面反射がキラキラと輝いて見えるようになりました。<br>
-海のシェーダーでは、スペキュラ値をHDR（1.0を超える値）として出力し、ブルームとの相性を良くしています。</p>
-<h4 id="処理フロー">処理フロー</h4>
-<ol>
-<li><strong>輝度抽出</strong>：メインレンダリングターゲットから、しきい値を超える明るいピクセルだけを抽出</li>
-<li><strong>ブラー</strong>：抽出した輝度テクスチャにブラーをかけてぼかす</li>
-<li><strong>加算合成</strong>：ぼかした結果をメインレンダリングターゲットに加算合成</li>
-</ol>
-<p>ブルームの種別は以下の2種類から切り替えられます。</p>
+<p>海の鏡面反射を輝かせるために、<strong>ブルーム</strong>を実装しました。海のスペキュラはHDR（1.0超）で出力し、しきい値を超えた部分を光らせています。</p>
 <table>
 <thead>
 <tr>
-<th>種別</th>
-<th>内容</th>
+<th>工夫</th>
+<th>効果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>通常ブルーム</td>
-<td>輝度テクスチャを1段ブラーして合成</td>
+<td>しきい値を超えるピクセルを抽出し、ぼかしてからメインRTに加算合成</td>
+<td>明るい部分だけが光る</td>
 </tr>
 <tr>
-<td>川瀬式ブルーム</td>
-<td>解像度を段階的に半分に縮小しながら最大4段ブラーして平均合成。より広い発光表現が可能</td>
+<td>通常ブルーム（1段ブラー）に加え、半分ずつ縮小しながら最大4段ブラーして平均合成する川瀬式ブルームを実装</td>
+<td>川瀬式では広く光る</td>
+</tr>
+<tr>
+<td>ブラーは平均とガウシアンから選択可能</td>
+<td>ぼかし方を切り替えて見比べられる</td>
 </tr>
 </tbody>
 </table>
-<p>ブラーの種別も<strong>平均ブラー</strong>と<strong>ガウシアンブラー</strong>から選択できます。
-ガウシアンブラーは中心に近いほど重みが大きく、より自然なぼけを実現します。</p>
 <p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
 <hr>
 <h3 id="トーンマップ">トーンマップ</h3>
-<p>メインレンダリングターゲットは <code>R32G32B32A32_FLOAT</code> のHDRバッファで、海のスペキュラなど1.0を超える明るさをそのまま保持しています。<br>
-しかし最終的な出力先は0〜1しか表現できないため、そのまま出すと明るい部分が白一色に潰れてしまいます。<br>
-これを解決するため、HDRをLDRの範囲へ圧縮する<strong>トーンマップ</strong>を実装しました。</p>
-<h4 id="5つの方式を実装して見比べられるようにした">5つの方式を実装して見比べられるようにした</h4>
-<p>方式ごとに圧縮カーブが違い、どれが本作の絵に合うかは実際に見比べないと判断できません。<br>
-そこで方式をピクセルシェーダーのエントリーポイントで分け、実行中に切り替えられるようにしました。</p>
+<p>HDRバッファ（<code>R32G32B32A32_FLOAT</code>）を0〜1へ圧縮し、明部が白く潰れるのを防ぐ<strong>トーンマップ</strong>を実装しました。5つの方式を実行中に切り替えて見比べ、雪原と海の明部が素直に収まる enReinhard を採用しました。</p>
 <table>
 <thead>
 <tr>
@@ -1510,203 +1410,296 @@ clipPos.xy += normalize(clipNormal.xy) * widthNdc * clipPos.w;
 <tbody>
 <tr>
 <td>enNone</td>
-<td>トーンマップなし（比較用の基準）</td>
+<td>なし（比較基準）</td>
 </tr>
 <tr>
 <td>enExposure</td>
-<td>露出を掛けてクランプするだけ。圧縮カーブが無いためすぐ飽和する</td>
+<td>露出を掛けてクランプ。すぐ飽和する</td>
 </tr>
 <tr>
 <td>enReinhard</td>
-<td><code>x / (1 + x)</code>。全域をなだらかに圧縮する基本形</td>
+<td><code>x / (1 + x)</code>。全域をなだらかに圧縮</td>
 </tr>
 <tr>
 <td>enReinhardExtended</td>
-<td>ホワイトポイント付き。指定した輝度をきちんと純白まで持ち上げられる</td>
+<td>指定輝度を純白まで持ち上げられる</td>
 </tr>
 <tr>
 <td>enACES</td>
-<td>映画的なフィルミックカーブ（Krzysztof Narkowiczによる近似式）。中間調を大きく持ち上げる</td>
+<td>Narkowicz近似のフィルミック。中間調が明るい</td>
 </tr>
 <tr>
 <td>enUncharted2</td>
-<td>John Hableによるフィルミックカーブ。暗部が締まりコントラストが出る</td>
+<td>Hableのフィルミック。暗部が締まる</td>
 </tr>
 </tbody>
 </table>
-<p>見比べた結果、本作では雪原と海の明るい部分が素直に収まる <strong>enReinhard</strong> を採用しました。</p>
-<h4 id="rgbベースではなく輝度ベースで適用する">RGBベースではなく輝度ベースで適用する</h4>
-<p>各方式は「RGBベース」と「輝度ベース」の2通りで適用できるようにしています。</p>
-<p>RGBベースは各チャンネルを独立に圧縮するため、明るいチャンネルほど強く潰れて3チャンネルが互いに近づき、<strong>明部の色が白へ抜けてしまいます</strong>（実測でReinhardの明部の彩度が0.001まで低下しました）。<br>
-輝度ベースは色比を保ったまま輝度だけを圧縮するので彩度が残るため、既定はこちらにしています。</p>
-<pre class="hljs"><code><div>// 輝度ベースでは色比 exposedColor/luminance を保ったまま、輝度だけを圧縮後の値へ置き換える
-if (isLuminanceBased &gt; 0.5f)
-{
-    return exposedColor * (curvedLum / GetLuminance(exposedColor));
-}
-return curvedRgb;
-</div></code></pre>
-<h4 id="方式ごとに既定の露出を持たせる">方式ごとに既定の露出を持たせる</h4>
-<p>圧縮カーブが方式ごとに違うため、適正な露出も方式ごとに変わります。<br>
-同じ露出のまま方式だけ切り替えると全体の明るさが大きく変わってしまい、カーブの違いを比較できません。<br>
-そこで<strong>トーンマップ無しの平均輝度を基準に方式ごとの適正露出を実測し、切り替え時に既定値として自動適用</strong>するようにしました（enReinhardは2.6、enACESは1.0など）。</p>
-<h4 id="2パス構成">2パス構成</h4>
-<p>同一のレンダリングターゲットを読みながら書くことはできないため、専用RTを経由する2パス構成にしました。</p>
-<pre class="hljs"><code><div>[メインRT（HDR）] → トーンマップPS → [トーンマップ専用RT] → 書き戻し → [メインRT]
-</div></code></pre>
-<p>書き戻し時のフォーマット変換を避けるため、専用RTはメインRTと同じ設定で作成しています。<br>
-書き戻し自体は単純なコピーなので、既存のスプライトシェーダーを流用しました。</p>
-<h4 id="実行中に方式を切り替えるための工夫">実行中に方式を切り替えるための工夫</h4>
-<p>ピクセルシェーダーはPSOに焼き込まれるため、描画時に選べるのは<strong>あらかじめ作ってあるスプライトだけ</strong>です。<br>
-そこで初期化時に全方式ぶんのスプライトをまとめて生成しておき、描画時に <code>EnToneMapType</code> で添字を引いて選ぶ構成にしました。<br>
-露出やホワイトポイントなどのパラメーターは <code>Sprite</code> が描画のたびに定数バッファを再アップロードするため、ImGuiのスライダーを動かすと即座に反映されます。</p>
-<h4 id="実行順序">実行順序</h4>
-<p>ブルームの輝度抽出はHDRのまま行う必要があるため、<strong>ブルーム → トーンマップ</strong>の順で実行します。<br>
-逆にすると1.0を超える値が先に潰れてしまい、しきい値を超えるピクセルがほとんど抽出できなくなります。<br>
-また、エフェクト（Effekseer）はポストエフェクトより前に描画することで、ブルームとトーンマップの対象に含めています。</p>
-<p>方式の定数は <code>RenderingEngine</code> 側で一箇所にまとめています。かつてあったサブカメラ（小窓）のビューにも同じ方式を適用していたためで、片方だけ書き換えて色味がずれることを防いでいました（<a href="#%E3%82%B5%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9%E5%B0%8F%E7%AA%93%E6%8F%8F%E7%94%BB">サブカメラ</a>）。</p>
-<h4 id="ガンマ補正について">ガンマ補正について</h4>
-<p>現状バックバッファは <code>R8G8B8A8_UNORM</code>（非sRGB）で、リニア色をエンコードせずそのまま出力しています。<br>
-シェーダー側でsRGBエンコードを掛けるフラグも用意していますが、有効にすると物理的には正しくなる一方で画面全体が大きく明るくなり、ライト強度とマテリアルの全面的な再調整が必要になるため、既定ではオフにしています。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="コンピュートシェーダー海渦潮">コンピュートシェーダー（海・渦潮）</h3>
-<h4 id="海">海</h4>
- <img src="Assets/Ocean_Bloom_OFF.gif" width="600">
-<p>海はC++で動的にグリッドメッシュを生成し、頂点を波のように動かすことでリアルな海面を表現しています。</p>
-<p>グリッドの分割数は <strong>128×128</strong> で、頂点数は約17,000個になります。<br>
-これらすべての頂点の波高さを毎フレームCPUで計算すると処理負荷が高くなるため、<strong>コンピュートシェーダー</strong>でGPU並列処理を行うようにしました。</p>
- <img src="Assets/Wave.gif" width="600">
-<p>波の計算は2本のsin波を重ねた式で行います。</p>
-<ul>
-<li><strong>波①</strong>：X方向（speed倍率 1.0）</li>
-<li><strong>波②</strong>：斜め方向（X:0.6, Z:0.8、speed倍率 1.7）</li>
-</ul>
-<p>スレッドグループは <code>(8, 8, 1)</code> でディスパッチし、各スレッドが1頂点の波高さを <code>RWStructuredBuffer</code> に書き出します。<br>
-CPUにReadbackした波高さキャッシュは、チャンクAABBの構築にも活用しています。</p>
-<p>頂点シェーダー側でも同じ数式で波高さを計算し、隣接点との差分近似で法線を再構築しています。</p>
-<p>海もjsonでパラメーター調整できるようにしています。</p>
-<pre class="hljs"><code><div>[
-	{
-		<span class="hljs-string">&quot;baseReflectance&quot;</span>: <span class="hljs-number">0.0</span>,   <span class="hljs-comment">// 基本反射率</span>
-		<span class="hljs-string">&quot;wave1Amplitude&quot;</span>: <span class="hljs-number">5.0</span>,    <span class="hljs-comment">// 波①の振幅</span>
-		<span class="hljs-string">&quot;wave1Frequency&quot;</span>: <span class="hljs-number">0.025</span>,  <span class="hljs-comment">// 波①の空間周波数</span>
-		<span class="hljs-string">&quot;wave2Amplitude&quot;</span>: <span class="hljs-number">2.0</span>,    <span class="hljs-comment">// 波②の振幅</span>
-		<span class="hljs-string">&quot;wave2Frequency&quot;</span>: <span class="hljs-number">0.06</span>,   <span class="hljs-comment">// 波②の空間周波数</span>
-		<span class="hljs-string">&quot;specularPower&quot;</span>: <span class="hljs-number">50.0</span>,    <span class="hljs-comment">// スペキュラのPhong指数（大きいほどハイライトが絞られる）</span>
-		<span class="hljs-string">&quot;specularScale&quot;</span>: <span class="hljs-number">0.5</span>,     <span class="hljs-comment">// スペキュラ強度の倍率（0.0で照り返しを消せる）</span>
-		<span class="hljs-string">&quot;ambientScale&quot;</span>: <span class="hljs-number">2.0</span>       <span class="hljs-comment">// 海専用アンビエント強度倍率（他オブジェクトに影響しない）</span>
-	}
-]
-</div></code></pre>
-<h4 id="渦潮">渦潮</h4>
- <img src="Assets/Whirlpool.gif" width="600">
-<p>渦潮はUV座標を中心（0.5, 0.5）基点で毎フレーム回転させることで、渦が回って見えるアニメーションを実現しました。<br>
-また、渦潮自体も円形グリッドメッシュで構成されており、毎フレーム <code>Ocean::SampleWaveHeight()</code> を呼び出して、<br>
-海の波高さキャッシュを参照することで、渦潮メッシュの各頂点Y座標を海面の高さに合わせています。<br>
-これにより、渦潮が波に乗って自然に揺れているように見えます。</p>
-<p>渦潮もjsonでパラメーター調整できるようにしています。</p>
-<pre class="hljs"><code><div>[
-    {
-        <span class="hljs-string">&quot;whirlpoolRadius&quot;</span>:      <span class="hljs-number">200.0</span>,  <span class="hljs-comment">// 渦潮の影響範囲半径</span>
-        <span class="hljs-string">&quot;attractSpeed&quot;</span>:         <span class="hljs-number">30.0</span>,   <span class="hljs-comment">// 引き寄せ速度（半径方向）</span>
-        <span class="hljs-string">&quot;rotateSpeed&quot;</span>:          <span class="hljs-number">3.0</span>,    <span class="hljs-comment">// 渦巻き回転速度（ラジアン/秒）</span>
-        <span class="hljs-string">&quot;uvRotationSpeed&quot;</span>:      <span class="hljs-number">1.5</span>,    <span class="hljs-comment">// UV回転速度（ラジアン/秒）</span>
-        <span class="hljs-string">&quot;scaleChangeTime&quot;</span>:      <span class="hljs-number">2.5</span>,    <span class="hljs-comment">// 渦潮の拡大率の変化にかかる時間</span>
-        <span class="hljs-string">&quot;stayTime&quot;</span>:             <span class="hljs-number">10.0</span>,   <span class="hljs-comment">// 渦潮の拡大率が最大値で留まる時間</span>
-        <span class="hljs-string">&quot;createInterval&quot;</span>:       <span class="hljs-number">2.0</span>,    <span class="hljs-comment">// 渦潮の生成間隔</span>
-        <span class="hljs-string">&quot;orbitRadius&quot;</span>:          <span class="hljs-number">80.0</span>,   <span class="hljs-comment">// 子ペンギンが落ち着く中心からの軌道半径</span>
-        <span class="hljs-string">&quot;orbitRadiusVariation&quot;</span>: <span class="hljs-number">20.0</span>,   <span class="hljs-comment">// 軌道半径のランダム変動最大幅（±この値）</span>
-        <span class="hljs-string">&quot;orbitOffsetVariation&quot;</span>: <span class="hljs-number">30.0</span>,   <span class="hljs-comment">// 個体ごとの軌道半径オフセットの最大幅（±この値）</span>
-        <span class="hljs-string">&quot;rotateScaleVariation&quot;</span>: <span class="hljs-number">0.3</span>     <span class="hljs-comment">// 個体ごとの回転速度倍率の変動幅（1.0 ± この値）</span>
-    }
-]
-</div></code></pre>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="地形システム">地形システム</h3>
-<p><img src="Assets/TutorialStageHeightMap.png" width="300"><img src="Assets/TutorialStageSplatMap.png" width="300"><img src="Assets/TutorialStage.png" width="600"></p>
-<p>ハイトマップから地形メッシュをCPU側で動的生成し、スプラットマップで複数テクスチャをブレンドする地形システムを実装しました。</p>
-<h4 id="1-ハイトマップからのメッシュ生成">1. ハイトマップからのメッシュ生成</h4>
-<p>DirectXTexライブラリでDDS（R16_UNORM形式）のハイトマップを読み込み、各ピクセルの輝度値を <code>pixel / 65535.0f × heightScale</code> でワールド高さに変換します。<br>
-変換した高さ値を格納した頂点バッファをCPU上で構築し、<code>TkmFile</code> としてリソースバンクに登録することで、エンジンの既存描画パスにそのまま流し込むことができます。<br>
-<code>subsample</code> パラメーターで解像度を落とすことで、ポリゴン数とクオリティのバランスを場面ごとに調整できます。</p>
-<h4 id="2-スプラットマップによるテクスチャブレンド">2. スプラットマップによるテクスチャブレンド</h4>
-<p>地形テクスチャの塗り分けにはスプラットマップ（R=雪・G=草・B=岩）を使用しています。<br>
-シェーダー（<code>Terrain.fx</code>）側でスプラットマップのRGB値をウェイトとして読み取り、3種のアルベドテクスチャを加重平均で合成します。<br>
-さらに各テクスチャにノーマルマップとラフネスマップを紐付けることで、既存のPBRライティングパスが地形でも正しく機能するようにしました。</p>
-<h4 id="3-チャンク単位のフラスタムカリング">3. チャンク単位のフラスタムカリング</h4>
-<p>地形全体を一枚のメッシュとして扱うと、地形が巨大な場合に描画コストが高くなります。<br>
-そこで地形をチャンク単位（<code>chunkDivision × chunkDivision</code>）に分割し、それぞれに独立した <code>ModelRender</code> を割り当てました。<br>
-毎フレームのフラスタムカリングでチャンクAABBと視錐台の交差判定を行い、<strong>画面に映っているチャンクのみGPUに送る</strong>ことで、地形の描画コストを抑えています。</p>
-<h4 id="4-物理コリジョン">4. 物理コリジョン</h4>
-<p>描画用のチャンクメッシュとは別に、フルメッシュから <code>PhysicalBody</code> のコリジョンを生成しています。<br>
-これにより、プレイヤーや子ペンギンが地形の起伏に正しく乗り上げることができます。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="sdfフォント">SDFフォント</h3>
-<p>デフォルトの <code>Font</code> クラスではビットマップフォントを使用しており、拡大するとピクセルが荒れる問題がありました。<br>
-これを解決するため、<strong>SDF（Signed Distance Field）フォント</strong>を実装しました。</p>
-<h4 id="仕組み">仕組み</h4>
-<p>SDF方式では、各グリフを「文字の輪郭からの距離」を格納したテクスチャ（SDFアトラス）として表現します。<br>
-カスタムピクセルシェーダー（<code>SDFFont.fx</code>）側でこの距離値をしきい値で切り分けることで、<strong>どの解像度・スケールでも鮮明な文字</strong>を描画できます。</p>
-<h4 id="実装の流れ">実装の流れ</h4>
-<img src="Assets/sdf_atlas.png" width="300">
-<ol>
-<li><strong>アトラス生成</strong>：<code>msdf-atlas-gen</code> ツールで使用文字のSDFアトラス（PNG）とグリフメタデータ（JSON）を事前生成</li>
-<li><strong>グリフ読み込み</strong>：JSONからUnicodeコードポイントをキーとするグリフ情報（アドバンス幅・UV座標・プレーン座標）をunordered_mapに展開</li>
-<li><strong>描画</strong>：<code>SpriteBatch</code> + カスタムPSでグリフを1文字ずつ配置・描画</li>
-</ol>
-<p>テキストアライメント（左・中央・右）、行間倍率、ドロップシャドウを設定できるようにし、<br>
-<code>FontRender</code> に差し替えるだけでゲームコードを変更せずにSDF描画へ切り替えられる設計にしました。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="動画再生システム">動画再生システム</h3>
- <img src="Assets/Tutorial.gif" width="600">
-<p>ステージセレクト画面でゲームプレイ映像を再生するため、<strong>動画再生システム</strong>を自作しました。</p>
-<h4 id="クラス構成">クラス構成</h4>
 <table>
 <thead>
 <tr>
-<th>クラス</th>
-<th>役割</th>
+<th>工夫</th>
+<th>効果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>VideoClip</code></td>
-<td>フレームデータの保持・デコード</td>
+<td>色比を保って輝度だけを圧縮する輝度ベースを既定に</td>
+<td>RGBベースで起きる明部の白抜け（Reinhardで彩度0.001まで低下）を防止</td>
 </tr>
 <tr>
-<td><code>VideoPlayer</code></td>
-<td>再生状態の管理（再生・停止・ループ・速度）</td>
+<td>方式ごとの適正露出を実測し、切り替え時に自動適用（enReinhardは2.6、enACESは1.0など）</td>
+<td>明るさを揃えてカーブを比較できる</td>
 </tr>
 <tr>
-<td><code>VideoFrameTexture</code></td>
-<td>CPU→GPUへのフレームデータ転送</td>
+<td>メインRTと同設定の専用RTを経由する2パス構成</td>
+<td>同じRTを読みながら書けない制約を回避し、フォーマット変換も不要</td>
 </tr>
 <tr>
-<td><code>VideoRender</code></td>
-<td>スプライトとしての描画</td>
+<td>全方式のスプライトを初期化時に作り、<code>EnToneMapType</code> を添字に選択</td>
+<td>PSがPSOに焼き込まれていても、実行中に方式を切り替えられる</td>
+</tr>
+<tr>
+<td>ブルーム → トーンマップの順で実行</td>
+<td>1.0超の値が潰れる前に輝度抽出できる</td>
+</tr>
+<tr>
+<td>バックバッファは非sRGBのまま、sRGBエンコードは既定オフ</td>
+<td>画面が明るくなり、ライト等を全面再調整する事態を回避</td>
 </tr>
 </tbody>
 </table>
-<h4 id="2種類のクリップ形式に対応">2種類のクリップ形式に対応</h4>
-<p>連番PNG（コマ撮り）とMP4の両方に対応しています。</p>
-<ul>
-<li><strong>連番PNG</strong>：全フレームをメモリに事前ロードし、インデックスで即座にアクセス</li>
-<li><strong>MP4</strong>：Windows Media Foundation APIでストリーミングデコード。<code>IMFSourceReader</code> を <code>void*</code> で保持することでヘッダーへのWindows.hインクルードを回避</li>
-</ul>
-<h4 id="videoframetexturecpugpu転送の設計">VideoFrameTexture：CPU→GPU転送の設計</h4>
-<p>毎フレーム画像データをGPUに転送するため、以下の2バッファ構成を採用しました。</p>
-<pre class="hljs"><code><div>[UPLOADヒープ] ← CPU書き込み → CopyTextureRegion → [DEFAULTヒープ（GPU読み取り）]
-</div></code></pre>
-<p>コマンドリスト記録中に <code>CopyTextureRegion</code> を発行し、前後にリソースバリア（<code>PIXEL_SHADER_RESOURCE → COPY_DEST → PIXEL_SHADER_RESOURCE</code>）を挟んで同期します。<br>
-また、<strong>前フレームと同じインデックスの場合はUploadFrameを呼ばない</strong>ことで、不要なGPU転送を省いています。</p>
+<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
+<hr>
+<h3 id="コンピュートシェーダー海渦潮">コンピュートシェーダー（海・渦潮）</h3>
+<p><strong>海</strong></p>
+ <img src="Assets/Ocean_Bloom_OFF.gif" width="600">
+<p>128×128（約17,000頂点）の海面の波高さを、<strong>コンピュートシェーダー</strong>で計算しています。</p>
+ <img src="Assets/Wave.gif" width="600">
+<table>
+<thead>
+<tr>
+<th>工夫</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X方向と斜め方向の2本のsin波を合成</td>
+<td>向きの異なる波が重なる</td>
+</tr>
+<tr>
+<td>波高さキャッシュをチャンクAABBの構築にも使用</td>
+<td>計算結果を描画以外にも再利用</td>
+</tr>
+<tr>
+<td>法線は頂点シェーダーで隣接点との差分から再構築</td>
+<td>波の形に合った法線でライティングできる</td>
+</tr>
+<tr>
+<td>振幅・周波数・スペキュラ・海専用アンビエント強度をJSONで調整可能</td>
+<td>他オブジェクトに影響させずに海の見た目を調整できる</td>
+</tr>
+</tbody>
+</table>
+<p><strong>渦潮</strong></p>
+ <img src="Assets/Whirlpool.gif" width="600">
+<p>UV回転で渦を表し、<code>Ocean::SampleWaveHeight()</code> で頂点を海面の高さに合わせています。</p>
+<table>
+<thead>
+<tr>
+<th>工夫</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ocean::SampleWaveHeight()</code> で頂点を海面の高さに合わせる</td>
+<td>波打つ海面に渦が沿う</td>
+</tr>
+<tr>
+<td>拡大率の変化時間・最大で留まる時間・生成間隔をパラメータ化</td>
+<td>渦の出現から消滅までの流れを調整できる</td>
+</tr>
+<tr>
+<td>子ペンギンを半径方向に引き寄せながら回転させ、軌道半径に落ち着かせる</td>
+<td>渦に巻き込まれる動きを表現</td>
+</tr>
+<tr>
+<td>軌道半径と回転速度に個体ごとのばらつきを設定</td>
+<td>子ペンギンの動きが揃わない</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
+<hr>
+<h3 id="地形システム">地形システム</h3>
+<p><img src="Assets/TutorialStageHeightMap.png" width="300"><img src="Assets/TutorialStageSplatMap.png" width="300"><img src="Assets/TutorialStage.png" width="600"></p>
+<p>ハイトマップからメッシュを生成し、<strong>スプラットマップ</strong>でテクスチャを塗り分ける地形システムを実装しました。</p>
+<table>
+<thead>
+<tr>
+<th>工夫</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R16_UNORMのDDSを <code>pixel / 65535.0f × heightScale</code> で高さに変換し、<code>TkmFile</code> として登録</td>
+<td>既存の描画パスにそのまま流せる</td>
+</tr>
+<tr>
+<td><code>subsample</code> で解像度を落とせる</td>
+<td>メッシュの頂点数を調整できる</td>
+</tr>
+<tr>
+<td>R=雪・G=草・B=岩をウェイトに <code>Terrain.fx</code> で3種のアルベドを加重平均し、ノーマル・ラフネスも紐付け</td>
+<td>塗り分けた地形にもPBRライティングが効く</td>
+</tr>
+<tr>
+<td>地形をチャンク分割し、各チャンクに <code>ModelRender</code> を割り当て</td>
+<td>画面内のチャンクだけを描画（フラスタムカリング）</td>
+</tr>
+<tr>
+<td>コリジョンは描画用チャンクと別に、フルメッシュから <code>PhysicalBody</code> で生成</td>
+<td>描画の分割と当たり判定を切り離せる</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
+<hr>
+<h3 id="sdfフォント">SDFフォント</h3>
+<img src="Assets/sdf_atlas.png" width="300">
+<p>拡大で荒れるビットマップの <code>Font</code> に代えて、<strong>SDFフォント</strong>を実装しました。輪郭からの距離を <code>SDFFont.fx</code> でしきい値処理し、どのスケールでも鮮明に描きます。</p>
+<table>
+<thead>
+<tr>
+<th>工夫</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>msdf-atlas-gen</code> でSDFアトラス（PNG）とメタデータ（JSON）を生成</td>
+<td>外部ツールでアトラスを用意できる</td>
+</tr>
+<tr>
+<td>グリフをコードポイントをキーにunordered_mapへ展開</td>
+<td>文字からグリフ情報をすぐ引ける</td>
+</tr>
+<tr>
+<td><code>SpriteBatch</code> + カスタムPSで1文字ずつ描画</td>
+<td>既存のスプライト描画の仕組みに乗せられる</td>
+</tr>
+<tr>
+<td><code>FontRender</code> を差し替えるだけで切り替え</td>
+<td>ゲームコードは変更不要</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
+<hr>
+<h3 id="動画再生システム">動画再生システム</h3>
+ <img src="Assets/Tutorial.gif" width="600">
+<p>ステージセレクトでプレイ映像を流すため、<strong>動画再生</strong>を自作しました。<code>VideoClip</code>（フレームの保持・デコード）、<code>VideoPlayer</code>（再生・停止・ループ・速度）、<code>VideoFrameTexture</code>（CPU→GPU転送）、<code>VideoRender</code>（スプライト描画）に役割を分けています。</p>
+<table>
+<thead>
+<tr>
+<th>工夫</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>連番PNG（全フレーム事前ロード）とMP4（Media Foundationでストリーミングデコード）の2形式に対応</td>
+<td>素材に応じて形式を選べる</td>
+</tr>
+<tr>
+<td><code>IMFSourceReader</code> を <code>void*</code> で保持</td>
+<td>Windows.hを隠せる</td>
+</tr>
+<tr>
+<td>UPLOADヒープからDEFAULTヒープへ <code>CopyTextureRegion</code> で転送し、前後にリソースバリアを挟む</td>
+<td>CPUとGPUの同期を取って転送できる</td>
+</tr>
+<tr>
+<td>前フレームと同じ番号なら転送を省略</td>
+<td>不要な転送を削減</td>
+</tr>
+</tbody>
+</table>
 <p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
 <hr>
 <h2 id="4-ゲームプレイシステム実装">4. ゲームプレイシステム実装</h2>
-<h3 id="陣形システム">陣形システム</h3>
+<h3 id="機能一覧">機能一覧</h3>
+<p>各機能の詳細は、表の下の項目を開くと読めます。</p>
+<table>
+<thead>
+<tr>
+<th>機能</th>
+<th>内容</th>
+<th>技術的なポイント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#%E9%99%A3%E5%BD%A2%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0">陣形システム</a></td>
+<td>LB/RBで3つの陣形（はやい・まもり・あつめる）を切り替え、隊列の形と能力が変わる</td>
+<td>効果をコンポジット・ストラテジー構成で組み合わせ、新しい効果はクラス1つの追加で済む</td>
+</tr>
+<tr>
+<td><a href="#%E9%99%A3%E5%BD%A2%E3%81%AE%E6%BC%94%E5%87%BA%E3%81%A8%E3%81%AF%E3%81%90%E3%82%8C%E3%81%9F%E5%AD%90%E3%81%AE%E8%BF%8E%E3%81%88">陣形の演出とはぐれた子の迎え</a></td>
+<td>陣形ごとに足元のオーラやバリアを表示。「あつめる」では仲間がはぐれた子を迎えに行く</td>
+<td>演出と効果を分離。迎えの割り当ては純関数にし、9つの規則をロード時に自己テスト</td>
+</tr>
+<tr>
+<td><a href="#%E9%99%A3%E5%BD%A2ui">陣形UI</a></td>
+<td>左下に陣形・レベル・ゲージを表示し、切り替え時にカットインを出す</td>
+<td>見た目の数値をJSONのホットリロードで調整</td>
+</tr>
+<tr>
+<td><a href="#%E3%82%B7%E3%83%A3%E3%83%81%E6%B5%B7%E3%81%A0%E3%81%91%E3%82%92%E6%B3%B3%E3%81%90%E6%95%B5">シャチ</a></td>
+<td>海を泳ぐ子ペンギンだけを狙う敵</td>
+<td>剛体を使わず「泳げる場所の地図」で海に閉じ込める。水域ごとの連結域とA*で経路探索</td>
+</tr>
+<tr>
+<td><a href="#%E6%95%B5%E3%81%AE%E5%9B%9E%E3%82%8A%E8%BE%BC%E3%81%BF%E6%AD%A3%E9%9D%A2%E3%81%8B%E3%82%89%E8%A5%B2%E3%82%8F%E3%81%9B%E3%82%8B">敵の回り込み</a></td>
+<td>敵がプレイヤーの正面へ回り込んでから襲う</td>
+<td>渦巻き軌道で正面から迫る。状態遷移を純関数にして自己テスト</td>
+</tr>
+<tr>
+<td><a href="#%E8%87%AA%E5%8B%95%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89">自動スライド</a></td>
+<td>下り坂で自動的に滑る</td>
+<td>ヒステリシスで滑る・立つの往復を防止。規則は <code>static_assert</code> でビルド時にテスト</td>
+</tr>
+<tr>
+<td><a href="#%E3%83%AC%E3%83%99%E3%83%AB%E3%82%A2%E3%83%83%E3%83%97%E6%BC%94%E5%87%BA">レベルアップ演出</a></td>
+<td>陣形レベルが上がると頭上にアイコンを表示</td>
+<td>既存のUIアニメーション基盤を再利用</td>
+</tr>
+<tr>
+<td><a href="#%E3%83%95%E3%82%A3%E3%83%BC%E3%83%90%E3%83%BC%E3%82%BF%E3%82%A4%E3%83%A0">フィーバータイム</a></td>
+<td>全員捕獲か残り時間で発生し、子ペンギンが空から降ってくる</td>
+<td>「FEVER」を1文字ずつベジェ曲線で連鎖ジャンプさせる演出</td>
+</tr>
+<tr>
+<td><a href="#%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%AB%E3%83%A1%E3%83%A9%E8%BA%8D%E5%8B%95%E6%84%9F%E3%81%A8%E9%85%94%E3%81%84%E5%AF%BE%E7%AD%96">ゲームカメラ</a></td>
+<td>速度に応じた疾走感と、衝撃時の画面揺れ</td>
+<td>連続ノイズとtrauma方式の揺れ。アクセシビリティ指針に沿った酔い対策</td>
+</tr>
+<tr>
+<td><a href="#%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E9%81%B8%E6%8A%9E%E3%81%AE%E6%B1%BA%E5%AE%9A%E6%BC%94%E5%87%BA">ステージ選択の決定演出</a></td>
+<td>決定するとステージ映像へズームインして白フェード</td>
+<td>メニューを消してから映像だけを寄せる</td>
+</tr>
+<tr>
+<td><a href="#%E5%AD%90%E3%83%9A%E3%83%B3%E3%82%AE%E3%83%B3%E3%81%AE%E5%AF%9F%E7%9F%A5%E8%A6%96%E7%95%8C%E3%81%A8%E9%9F%B3">子ペンギンの察知</a></td>
+<td>子ペンギンが親を視界と音で察知する</td>
+<td>遮蔽判定のレイを8フレームに分散。タイプ別の察知性能で個性を出す</td>
+</tr>
+</tbody>
+</table>
+<details class="feature" id="陣形システム">
+<summary>陣形システム</summary>
 <table>
 <thead>
 <tr>
@@ -1801,9 +1794,9 @@ m_passiveVisual = std::<span class="hljs-built_in">make_unique</span>&lt;Formati
 <p><code>FormationController</code> は3種類の <code>IFormation</code> インスタンスを配列で保持し、現在の陣形への切り替え・座標計算の委譲・陣形レベル管理（満員になったリング数）をまとめて行います。入隊判定半径は「最外半径 + 入隊マージン」で求めます。</p>
 <p>この入隊範囲を可視化するため、地形の起伏に貼り付く円 <code>TerrainCircle</code> と、それを束ねる <code>FormationRangeVisualizer</code> を実装しました。<code>TerrainCircle</code> は中心座標から <code>PhysicsWorld::Raycast</code> → <code>Ocean::SampleWaveHeight</code> の順に地表高さをサンプリングして円周上の各頂点のYを決定し、陸地でも海面でも地形に沿ったリングを描画します。<br>
 これらは既存の <code>RenderingEngine</code> にゲーム側専用の描画クラスを差し込むための新インターフェース <code>ICustomRenderer</code> を経由して呼び出しており、エンジン側のフォワードレンダリングパスに独自メッシュ・独自シェーダー（<code>FormationRange.fx</code>）で割り込めるようにしました。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="陣形の演出とはぐれた子の迎え">陣形の演出とはぐれた子の迎え</h3>
+</details>
+<details class="feature" id="陣形の演出とはぐれた子の迎え">
+<summary>陣形の演出とはぐれた子の迎え</summary>
 <p>「今どの陣形か」をひと目でわかるようにするため、陣形ごとに親ペンギンの足元へ演出を出し、陣形「あつめる」には、群れの仲間がはぐれた子を迎えに行く効果を追加しました。</p>
 <h4 id="演出は効果と分けて持つ">演出は効果と分けて持つ</h4>
 <p>演出は <code>IFormationVisual</code>（<code>Enter</code> / <code>Update</code> / <code>Exit</code>）として効果のチェーンとは別に持たせ、<code>FormationController</code> が陣形に入ったとき・陣形中・抜けたときに呼びます。3陣形の演出は、どれも1つのクラス <code>FormationAuraVisual</code> の設定違いです。</p>
@@ -1858,15 +1851,15 @@ m_passiveVisual = std::<span class="hljs-built_in">make_unique</span>&lt;Formati
 }
 </div></code></pre>
 <p>親に近い子から順に割り当てるので、仲間が足りないときは親の近くの子が優先されます。1体の仲間を2匹に割り当てないこと、高さを距離に入れないこと、同じ距離なら添字の小さい方を選ぶこと（毎フレーム組み合わせが入れ替わらないため）など、9つの約束を <code>SelfTest()</code> に書き、デバッグビルドのロード時に <code>K2_ASSERT</code> で確かめています。ゲームの状態に触れない純関数にしたので、ステージを動かさずに規則だけを検証できます。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="陣形ui">陣形UI</h3>
+</details>
+<details class="feature" id="陣形ui">
+<summary>陣形UI</summary>
 <p>画面左下に、現在の陣形のアイコンと名前、陣形レベル、次のレベルまでの隊員数ゲージをまとめた <code>FormationWheelMenu</code> を実装しました。現在の陣形アイコンを中央に大きく、LB/RBで切り替わる陣形アイコンをその左右に小さく並べ、切り替え中は各アイコンが横にスライドします（<code>FormationController::IsSwitchingFormation()</code> と連動して連続入力をロック）。</p>
 <p>陣形を切り替えた瞬間には、黒帯が縦に開き、アイコンが左から・陣形名と副題（「子ペンギンが迎えにいく」など）が右から滑り込むカットインを出します。説明画面を削除したので、陣形の意味は切り替えたその場で覚えてもらう作りにしました。演出はタイマー1本から位置・スケール・αを直接計算しており、連続で切り替えたときは中身を差し替えて表示の頭から再生し直します。</p>
 <p>座標・サイズ・色などの見た目パラメーターは <code>FormationWheelTuning.json</code> からホットリロードで調整でき、デザイン確認のたびにビルドし直す手間を無くしました。レベルアップの表示もこの枠のすぐ上に出し、画面の表示を四隅と上中央にまとめてプレイの中心を空けています。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="シャチ海だけを泳ぐ敵">シャチ（海だけを泳ぐ敵）</h3>
+</details>
+<details class="feature" id="シャチ海だけを泳ぐ敵">
+<summary>シャチ（海だけを泳ぐ敵）</summary>
 <img src="Assets/Orca.gif" width="600">
 <p>海を泳いでいる子ペンギンだけを狙う敵「シャチ」を実装しました。陸ではシロクマ、海ではシャチに狙われるので、陸と海のどちらを通るかに判断が生まれます。</p>
 <p>AIの状態（待機・探索・巡回・咆哮・追跡・攻撃・気絶）と遷移は、シロクマのAI（<code>EnemyController</code>）を <code>OrcaController</code> に1対1で写しています。差し替えたのは移動・標的の条件（泳いでいる子だけ）・アニメーションと深さの3点です。各状態の関数には対応する <code>EnemyController.cpp</code> の行番号をコメントで残し、シロクマのAIを直したときにシャチへ反映し忘れないようにしました。</p>
@@ -1885,9 +1878,9 @@ m_passiveVisual = std::<span class="hljs-built_in">make_unique</span>&lt;Formati
 <h4 id="深さで状態を見せる">深さで状態を見せる</h4>
 <p>シャチの高さは「波の高さ − 深さ」で決め、海のうねりに乗せています。追跡中は深さ48で背びれだけを水面に出し、噛みつくときは深さ15まで浮上して頭を25°持ち上げます。背びれが近づいてくるのが見えるので、プレイヤーは陸へ逃げるか「まもり」陣形で弾くかを選べます。</p>
 <p>子を探す視線は、水面より少し上から水平に飛ばしています。シャチの位置（水面下）から飛ばすと地形の下をくぐって、流氷の向こうの子まで見えてしまったためです。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="敵の回り込み正面から襲わせる">敵の回り込み（正面から襲わせる）</h3>
+</details>
+<details class="feature" id="敵の回り込み正面から襲わせる">
+<summary>敵の回り込み（正面から襲わせる）</summary>
 <p>シロクマが画面の外や親ペンギンの背後から子ペンギンを襲うと、プレイヤーは気づけません。そこで知らせるUIを足すのではなく、<strong>敵のほうがプレイヤーの見ている正面へ回り込んでから襲う</strong>ようにしました。シロクマ（<code>EnemyController</code>）・シャチ（<code>OrcaController</code>）・渦潮（<code>WhirlpoolManager</code>）で共通の <code>PlayerFront</code> を使っています。</p>
 <p>「正面」はカメラ前方のXZ成分、起点は親ペンギンの位置です（カメラが真上・真下を向いているときは親の向きを使います）。</p>
 <h4 id="回り込みの状態">回り込みの状態</h4>
@@ -1940,9 +1933,9 @@ m_passiveVisual = std::<span class="hljs-built_in">make_unique</span>&lt;Formati
 <p>回る向き（左回り・右回り）は一度決めたら保持します。敵がちょうど真後ろにいると、左右のどちらが近いかが毎フレーム入れ替わり、その場で震えてしまうためです。</p>
 <p><code>StepApproach</code> は「今の状態と1フレーム分の入力から次の状態を返す」純関数にしてあり、親やカメラを読むのは <code>GetFront</code> / <code>IsVisible</code> だけに限っています。直行・回り込みの開始・時間切れ・正面での終了などの約束は <code>SelfTest()</code> に書き、デバッグビルドのロード時に確かめています。</p>
 <p>渦潮も同じ <code>PlayerFront</code> を使い、親の足元と背後を避けて、正面側かつ画面に映る位置にだけ発生させています。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="自動スライド">自動スライド</h3>
+</details>
+<details class="feature" id="自動スライド">
+<summary>自動スライド</summary>
 <img src="Assets/AutoSlide.gif" width="600">
 <p>操作を減らすため、坂を下るときに自動で滑るようにしました。滑るかどうかの判定は <code>PenguinSlideRule.h</code> の <code>constexpr</code> 関数 <code>Decide</code> にまとめ、親ペンギンと子ペンギンで共用しています。</p>
 <pre class="hljs"><code><div><span class="hljs-comment">// 滑るかどうかを決める（抜粋）</span>
@@ -1963,21 +1956,21 @@ m_passiveVisual = std::<span class="hljs-built_in">make_unique</span>&lt;Formati
 <li><strong>勢いで滑り続ける</strong>（Coast）：坂が終わっても、速さが走る速さの1.05倍を上回る間は滑り続け、平地で急に立ち止まらないようにしました</li>
 </ul>
 <p>規則のテストは <code>static_assert</code> で書いています（「緩い坂では滑り始めない」「勢いがなくなったら立つ」など8件）。規則を変えてテストが崩れるとビルドが通らないので、調整のたびに実行して確かめる手間がかかりません。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="レベルアップ演出">レベルアップ演出</h3>
+</details>
+<details class="feature" id="レベルアップ演出">
+<summary>レベルアップ演出</summary>
  <img src="Assets/LevelUp.gif" width="600">
 <p>陣形のリングが満員になり陣形レベルが上がった瞬間、親ペンギンの頭上にアイコンを表示する <code>LevelUpIconMenu</code> を実装しました。ワールド座標をスクリーン座標に変換して追従させつつ、上昇移動とフェードイン→待機→フェードアウトを行います。色のフェード自体は既存の <code>UIColorAnimation</code> に任せ、<code>LevelUpIconMenu</code> 側はフェードイン用アニメーションからフェードアウト用アニメーションへ差し替えるタイミング管理と移動更新だけに責務を絞ることで、既存のUIアニメーション基盤を再利用しつつ演出固有のロジックを薄く保っています。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="フィーバータイム">フィーバータイム</h3>
+</details>
+<details class="feature" id="フィーバータイム">
+<summary>フィーバータイム</summary>
  <img src="Assets/Fever.gif" width="600">
 <p>ステージ上の子ペンギンを全員捕獲した瞬間、または残り時間が一定を下回った瞬間のどちらか早い方で発生する「フィーバータイム」を実装しました。<code>FeverTimeManager</code> が発生条件の判定と、上空からの子ペンギン投下キューの管理（1回のフィーバーで投下する総数の上限、捕獲するたびにキューへ積み増す挙動など）をまとめて担当します。</p>
 <p>フィーバー開始時には画面に「FEVER」の文字をF→E→V→E→Rの順に波打つようにジャンプさせながら登場させ、一定時間後に同じ順番でジャンプ退場させる演出を <code>FeverIconMenu</code> で実装しました。文字ごとに移動用のベジェ曲線とアルファ用のカーブを個別に持たせ、開始タイミングをずらして再生することで、文字が連鎖的にジャンプしているように見えるようにしています。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="ゲームカメラ躍動感と酔い対策">ゲームカメラ（躍動感と酔い対策）</h3>
-<p>試遊で「カメラの動きが単調」というフィードバックを受け、既存の追従カメラ（右スティックによる注視点周りの回転）に、<strong>躍動感を出す後処理レイヤー</strong>と<strong>衝撃演出</strong>（画面揺れ・パンチイン）を追加実装しました。一方で、揺れや視野角変化は映像酔いの原因になりやすいため、カメラ演出の定番資料とアクセシビリティガイドラインに当たり、それらの指針に沿って設計・調整しています。</p>
+</details>
+<details class="feature" id="ゲームカメラ躍動感と酔い対策">
+<summary>ゲームカメラ（躍動感と酔い対策）</summary>
+<p>試遊で「カメラの動きが単調」というフィードバックを受け、既存の追従カメラ（右スティックによる注視点周りの回転）に、<strong>躍動感を出す後処理レイヤー</strong>と<strong>衝撃演出</strong>（画面揺れ）を追加実装しました。一方で、揺れや視野角変化は映像酔いの原因になりやすいため、カメラ演出の定番資料とアクセシビリティガイドラインに当たり、それらの指針に沿って設計・調整しています。</p>
 <h4 id="速度連動の演出レイヤーcamerasteering">速度連動の演出レイヤー（CameraSteering）</h4>
 <p>親ペンギンの速度に応じて、疾走感を出す3つの演出を掛けています。</p>
 <ul>
@@ -1987,13 +1980,12 @@ m_passiveVisual = std::<span class="hljs-built_in">make_unique</span>&lt;Formati
 </ul>
 <p>速度はステートマシンに依存せず<strong>位置差分から推定</strong>して平滑化しているため、どのキャラクターを追従していても機能します。平滑化はすべて時定数ベースの係数 <code>1 - exp(-Δt/τ)</code> で行い、フレームレートに依存しない追従になるようにしました。カメラ位置自体も時定数0.18秒のバネ追従にして、加速時はターゲットが画面の先へ引っ張り、停止時はふわっと収まる「遅れ」の気持ちよさを出しています（回転は操作遅延を出さないため即時反映）。</p>
 <h4 id="画面揺れtrauma方式連続ノイズ">画面揺れ：trauma方式＋連続ノイズ</h4>
-<p>咆哮（距離比例）・密集陣の弾き反撃・イグルー崩壊などの衝撃を画面揺れで表現する <code>StartShake</code> を <code>GameCamera</code> に実装しました。当初は毎フレーム乱数でカメラ位置をオフセットしていましたが、これは<strong>60Hzの不連続な白色ノイズ</strong>であり、ガタガタした動きが酔いを誘発します。GDC 2016 の講演 &quot;Math for Game Programmers: Juicing Your Cameras with Math&quot;（Squirrel Eiserloh）で示されている定石に沿って、次の形に作り直しました。</p>
+<p>咆哮（距離比例）・「まもり」陣形の弾き反撃・イグルー崩壊などの衝撃を画面揺れで表現する <code>StartShake</code> を <code>GameCamera</code> に実装しました。当初は毎フレーム乱数でカメラ位置をオフセットしていましたが、これは<strong>60Hzの不連続な白色ノイズ</strong>であり、ガタガタした動きが酔いを誘発します。GDC 2016 の講演 &quot;Math for Game Programmers: Juicing Your Cameras with Math&quot;（Squirrel Eiserloh）で示されている定石に沿って、次の形に作り直しました。</p>
 <ul>
 <li><strong>乱数ではなく連続ノイズで揺らす</strong>：非整数比の2つのsin波（約13Hz＋8Hz）を合成した簡易Perlinノイズ。フレーム間が連続するため滑らかに揺れ、周期性も見えない</li>
 <li><strong>減衰はtrauma方式（残量の2乗）</strong>：線形減衰よりも「ドンッと揺れてスッと収まる」立ち上がりと収束になる</li>
 <li><strong>揺れは画面の右・上方向のみ</strong>：視線方向の揺れはズームの脈動に見えるため入れない。また上下動は横揺れより酔いやすいため、縦の振幅は横の0.7倍に抑制</li>
 </ul>
-<p>以前はウルト発動時に、sinカーブで注視点へ一瞬寄って戻る<strong>パンチイン</strong>も入れていましたが、ウルトの削除とともに外しました（<a href="#%E3%82%A6%E3%83%AB%E3%83%88%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0">ウルトシステム</a>）。</p>
 <h4 id="酔い対策の設計指針">酔い対策の設計指針</h4>
 <p>Xbox Accessibility Guidelines や Game Accessibility Guidelines は、<strong>視野角の変化・画面の上下動・持続的な揺れ</strong>を映像酔いのトリガーとして挙げています。これを踏まえて次の方針で数値を決めました。</p>
 <ul>
@@ -2009,9 +2001,9 @@ m_passiveVisual = std::<span class="hljs-built_in">make_unique</span>&lt;Formati
 <li><a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/117">Xbox Accessibility Guideline 117（Microsoft）</a></li>
 <li><a href="https://gameaccessibilityguidelines.com/if-the-game-uses-field-of-view-3d-engine-only-set-an-appropriate-default-for-the-expected-viewing-environment/">Game Accessibility Guidelines：Field of View</a></li>
 </ul>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="ステージ選択の決定演出">ステージ選択の決定演出</h3>
+</details>
+<details class="feature" id="ステージ選択の決定演出">
+<summary>ステージ選択の決定演出</summary>
 <p>ステージを決定した瞬間から、そのステージへ入っていく感覚を作るために、<strong>画面中央へのズームイン＋白フェード</strong>の演出を実装しました。ステージ選択画面には各ステージのプレイ映像がループ再生されているので、その映像へ吸い込まれていく形にしています。</p>
 <h4 id="中央原点の座標系を利用する">中央原点の座標系を利用する</h4>
 <p>UIの座標系が画面中央を原点にしているため、<strong>位置とスケールの両方に同じ倍率を掛けるだけ</strong>で中央への放射状のズームになります。倍率は経過時間の2乗カーブ（<code>1 + (最終倍率 - 1) × u²</code>）で上げていて、じわっと始まって最後に一気に寄る加速感を出しています。</p>
@@ -2021,9 +2013,9 @@ m_passiveVisual = std::<span class="hljs-built_in">make_unique</span>&lt;Formati
 <p>そこで、決定した瞬間にメニュー類をすべて非表示にし、<strong>ズームさせるのはステージ映像だけ</strong>に変えました。実装上の注意点として、描画フラグを毎フレーム立て直している処理が先に走るため、演出側で毎フレーム消し直す必要がありました。</p>
 <h4 id="カーソル移動の手応え">カーソル移動の手応え</h4>
 <p>決定前のカーソル移動にも、SEと合わせて<strong>フレームが一瞬だけ拡大して戻るポップ</strong>を入れています。0.15秒・1.2倍の短いもので、タイトル画面のカーソルと同じ挙動に揃えました。選択肢を移動しているという手応えが出て、入力が通ったかどうかが分かりやすくなります。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="子ペンギンの察知視界と音">子ペンギンの察知（視界と音）</h3>
+</details>
+<details class="feature" id="子ペンギンの察知視界と音">
+<summary>子ペンギンの察知（視界と音）</summary>
 <img src="Assets/Perception.gif" width="600">
 <p>当初、子ペンギンは距離さえ近ければ壁の向こうにいる親にも無条件で寄っていきました。これでは「はぐれた子を探しに行く」という遊びが成立しないため、子が親を<strong>視界と音で察知する</strong>モデルを実装しました。</p>
 <h4 id="察知の判定">察知の判定</h4>
@@ -2089,19 +2081,18 @@ m_passiveVisual = std::<span class="hljs-built_in">make_unique</span>&lt;Formati
 <h4 id="シロクマからの逃走を最優先にする">シロクマからの逃走を最優先にする</h4>
 <p>シロクマに追われている子は、隊列復帰よりも<strong>逃走を優先</strong>します。クマが離れてからも1秒は逃げ続け（0にするとクマの脇をすり抜けた瞬間に立ち止まって不自然になる）、逃げ終わってから2秒は隊列に戻れません。この「集め直す時間」がないと、散った直後にその場で入隊し直してしまい、体験の谷ができませんでした。</p>
 <p>逃走方向は1.5〜2秒ごとに選び直し、40%は直進、残りは左右45〜90度の回避にしています。まっすぐ逃げるだけだと群れが一方向に固まってしまうためです。</p>
+</details>
 <p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
 <hr>
 <h3 id="経路探索歩行可否グリッドとフローフィールド">経路探索（歩行可否グリッドとフローフィールド）</h3>
 <img src="Assets/IceFloeStage.gif" width="600">
-<p>ステージを<strong>流氷原</strong>（水路で分断された氷盤の集まり）へ作り直したことで、直線移動のAIが破綻しました。子ペンギンが絶壁に向かって泳ぎ続けたり、氷盤の縁で挟まったりします。そこで簡易的なナビゲーションとして <code>StageNavGrid</code> を実装しました。</p>
+<p>ステージを<strong>流氷原</strong>（水路で分断された氷盤の集まり）に変えると、子ペンギンが絶壁へ泳ぎ続けたり氷盤の縁で挟まったりしたため、<strong>簡易ナビゲーション <code>StageNavGrid</code> を実装</strong>しました。</p>
 <h4 id="ハイトマップからグリッドを作る">ハイトマップからグリッドを作る</h4>
-<p>地形メッシュを生成した直後、<strong>すでに手元にある頂点高さ配列</strong>を約40ワールド単位の粗いセルへ落とし、セルごとに3種類へ分類します。追加のファイル読み込みもレイキャストも行わないため、ロード時間はほぼ増えません。</p>
+<p><strong>地形生成直後の頂点高さ配列を約40単位のセルに落とし、陸・水・通行不能（急斜面）に分類</strong>します。</p>
 <ul>
-<li><strong>陸</strong>：歩ける</li>
-<li><strong>水</strong>：泳げる（ペンギンは泳げるので常に通行可能）</li>
-<li><strong>通行不能</strong>：急斜面</li>
+<li>既存の配列を使うので、追加の読み込みやレイキャストは不要です。</li>
+<li><strong>水と陸の行き来を浜（低い陸セル）だけに許し</strong>、登れない絶壁を経路上の壁にしました。</li>
 </ul>
-<p>ポイントは<strong>水と陸の行き来を浜（低い陸セル）だけに許す</strong>ことです。これにより「海からは登れない絶壁」がそのまま経路上の壁になり、崖の下で延々ともがく挙動が消えました。</p>
 <h4 id="用途によって2つのアルゴリズムを使い分ける">用途によって2つのアルゴリズムを使い分ける</h4>
 <table>
 <thead>
@@ -2115,26 +2106,28 @@ m_passiveVisual = std::<span class="hljs-built_in">make_unique</span>&lt;Formati
 <tr>
 <td>徘徊先の到達性チェック</td>
 <td>A*</td>
-<td>1体・1回きりの単発クエリなので、目的地へ向かう探索が速い</td>
+<td>1体・1回きりの単発クエリなので速い</td>
 </tr>
 <tr>
 <td>親への追従</td>
 <td>ダイクストラのフローフィールド</td>
-<td>目標が1つで探索元が多数。全子ペンギンで1つの場を共有できる</td>
+<td>目標1つ・探索元多数。全子で1つの場を共有できる</td>
 </tr>
 </tbody>
 </table>
-<p>フローフィールドは目標（親）から全セルへの最短コストと「次に向かうべきセル」を1回で求め、<strong>全ての子がそれを共有</strong>します。1体ずつ経路探索するのに比べて、子の数が増えてもコストが増えません。毎フレームではなく0.5秒間隔で作り直しています。</p>
-<p>移動コストは水を陸より安くしてあります。泳ぎのほうが速いため、実際に遠回りでも水路を使ったほうが早く着くケースを正しく選べます。</p>
-<p>なお、フローに沿わせるのは<strong>親から十分離れているときだけ</strong>です。隊列スロットの近くまで来たら直進に切り替えます。グリッドは40単位と粗いので、そのまま使うとスロットへの精密な寄せが乱れてしまうためです。</p>
+<p><strong>フローフィールドは親から全セルへの最短経路を1回で求めて全ての子で共有</strong>し、0.5秒間隔で更新します。</p>
+<ul>
+<li>子の数が増えても計算コストは増えません。</li>
+<li>泳ぎのほうが速いので、水のコストを陸より安くしています。</li>
+<li>隊列スロットの近くでは、粗いグリッドで寄せが乱れないよう直進に切り替えます。</li>
+</ul>
 <p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
 <hr>
 <h2 id="5-パフォーマンス最適化その他機能">5. パフォーマンス最適化・その他機能</h2>
 <h3 id="フラスタムカリング">フラスタムカリング</h3>
  <img src="Assets/FrustumCulling.gif" width="600">
-<p>※分かりやすくするために、デバッグ用にフラスタムの範囲を狭めています。<br>
-画面外のオブジェクトを描画しないようにするため、<strong>フラスタムカリング</strong>を実装しました。<br>
-ビュープロジェクション行列から6平面を抽出し、AABBやポリゴンとの交差判定を行います。</p>
+<p>※デバッグ用にフラスタムを狭めています。</p>
+<p>ビュープロジェクション行列の6平面で、画面外のオブジェクトを描画しない<strong>フラスタムカリング</strong>を実装しました。スポーン直後、ONでは安定して144fps、OFFでは140fpsを割ることが多々ありました。</p>
 <table>
 <thead>
 <tr>
@@ -2149,262 +2142,260 @@ m_passiveVisual = std::<span class="hljs-built_in">make_unique</span>&lt;Formati
 </tr>
 </tbody>
 </table>
-<p>スポーン直後でFPSを計測しました。<br>
-フラスタムカリングをONにすると、安定して144fpsが出ていますが、OFFにすると140fpsを下回ることが多々あります。</p>
-<h4 id="通常モデルの場合">通常モデルの場合</h4>
-<p>静的なモデル（ステージ等）は、<strong>メッシュの頂点座標からワールド空間のAABBを構築</strong>して粗判定し、<br>
-AABBが視錐台と交差している場合は、さらに <strong>トライアングルカリング</strong> によるポリゴン単位の細判定を行います。<br>
-これにより、1つのモデルでも画面に映っているポリゴンだけを描画できるようにしました。</p>
-<p>なお、アニメーションのあるモデルは、<strong>ボーンの座標からワールド空間のAABBを構築</strong>して判定します。<br>
-キャラクターモデルはサイズが小さいためフラスタムを跨ぐことも少なく、スキニングの再計算をするとCPUの負荷が高まるため、<br>
-トライアングルカリングは行っていません。</p>
-<h4 id="海の場合">海の場合</h4>
-<p>海は1つの巨大なグリッドオブジェクトで構成されています。<br>
-最初からポリゴン単位で判定するとCPUへの負荷が大きすぎるため、<strong>2段階</strong>でAABB判定しています。</p>
-<ol>
-<li><strong>チャンク単位のAABB判定</strong>：海を 8×8 のチャンクに分割し、視錐台と交差するチャンクだけを通過させる</li>
-<li><strong>セル単位のAABB判定</strong>：通過したチャンクをさらにセル単位で交差判定し、可視セルのみをGPUに送る</li>
-</ol>
-<p>チャンクのAABBのY範囲は、コンピュートシェーダーで計算した<strong>波高さキャッシュ</strong>から動的に構築します。<br>
-これにより、CPUとGPUの負荷バランスを適切に保ちながら描画コストを削減しています。</p>
+<table>
+<thead>
+<tr>
+<th>工夫</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AABBで粗判定し、交差したモデルだけポリゴン単位で細判定（静的モデルは頂点座標のAABB＋トライアングルカリング）</td>
+<td>描画するポリゴンを絞り込み</td>
+</tr>
+<tr>
+<td>アニメーションモデルはボーン座標のAABBのみで判定し、キャラクターは細判定しない</td>
+<td>スキニング再計算の高いCPU負荷を回避</td>
+</tr>
+<tr>
+<td>巨大な1枚グリッドの海を、8×8のチャンク→セルの2段階AABB判定で絞る</td>
+<td>可視セルだけをGPUに送る</td>
+</tr>
+<tr>
+<td>チャンクのY範囲をコンピュートシェーダーの波高さキャッシュから作る</td>
+<td>波の高さを反映したAABBで判定</td>
+</tr>
+</tbody>
+</table>
 <p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
 <hr>
 <h3 id="リソースの非同期読み込み">リソースの非同期読み込み</h3>
 <img src="Assets/Load.gif" width="600">
-<p>BeastEngine に <strong><code>ResourceManager</code></strong> を実装し、</p>
-<ul>
-<li>モデル（tkm）</li>
-<li>スケルトン（tks）</li>
-<li>アニメーションクリップ（tka）</li>
-</ul>
-<p>のファイルIOをワーカースレッドで非同期に実行しています。<br>
-これにより、ロード画面を動かしつつ、裏でリソースの読み込みを行っています。</p>
-<h4 id="設計のポイント">設計のポイント</h4>
-<p>ファイルIO（重い処理）はワーカースレッドで行い、<br>
-バンク登録やオブジェクトの初期化（グローバル状態に触れる処理）はメインスレッドで行うという
-<strong>スレッドセーフな役割分担</strong>を意識して実装しました。</p>
-<pre class="hljs"><code><div>[ワーカースレッド]               [メインスレッド]
-ファイルIO（tkmの読み込みなど）  → IsReady() で完了を確認
-                                 → Finalize() でバンク登録・初期化
-</div></code></pre>
-<p>同じファイルパスへの2回目以降のリクエストはキャッシュから返るため、<strong>二重IOが発生しない</strong>設計になっています。</p>
-<h4 id="キャラクターへの適用">キャラクターへの適用</h4>
-<p><code>CharacterBase::Update()</code> 内でロード完了を毎フレーム確認し、完了後に <code>ModelRender</code> の初期化を行います。<br>
-ロード完了までの間もゲームループは止まらず、他のオブジェクトは通常通り動作します。</p>
+<p>BeastEngine に <strong><code>ResourceManager</code></strong> を実装し、モデル（tkm）・スケルトン（tks）・アニメーション（tka）のファイルIOをワーカースレッドで非同期に実行しています。ロード中もゲームループを止めないためです。</p>
+<table>
+<thead>
+<tr>
+<th>工夫</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重いファイルIOはワーカースレッド、グローバル状態に触れる登録・初期化はメインスレッド（<code>IsReady()</code> で完了確認 → <code>Finalize()</code> でバンク登録）</td>
+<td>スレッド間でグローバル状態を共有しない</td>
+</tr>
+<tr>
+<td>同じパスの2回目以降はキャッシュから返す</td>
+<td>二重IOを防止</td>
+</tr>
+<tr>
+<td><code>CharacterBase::Update()</code> で毎フレーム完了を確認し、<code>ModelRender</code> を初期化</td>
+<td>ロード中もゲームループが止まらない</td>
+</tr>
+</tbody>
+</table>
 <p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
 <hr>
 <h3 id="ディザリング">ディザリング</h3>
 <img src="Assets/Dithering.gif" width="600">
-<p>カメラとプレイヤーの間にオブジェクトがある場合、プレイヤーが見えなくなってしまいます。<br>
-この問題を解決するために、ディザリングによる遮蔽オブジェクトの透過処理を実装しました。</p>
-<h4 id="実装の経緯">実装の経緯</h4>
-<p>最初は<strong>スイープテスト</strong>でカメラとプレイヤーの間にあるオブジェクトを検出する方法を試みました。
-しかし以下の問題が発生しました。</p>
-<ul>
-<li>オブジェクト全体が半透明になってしまう</li>
-<li>足元にあるオブジェクトまで半透明になってしまう</li>
-</ul>
-<h4 id="解決策円錐状のレイキャストによるピクセル単位判定">解決策：円錐状のレイキャストによるピクセル単位判定</h4>
-<p>そこで、<strong>カメラからプレイヤーに向かって円錐状にレイを飛ばし、遮蔽されているピクセルだけをピンポイントで透過</strong>する方法に変更しました。</p>
-<p>処理はGBufferへの書き込みシェーダー（<code>RenderToGBuffer.fx</code>）内で行います。</p>
-<ol>
-<li><strong>前後判定</strong>：フラグメントがカメラとプレイヤーの間にあるか判定</li>
-<li><strong>円錐内判定</strong>：カメラ→プレイヤー方向の視線から、フラグメントまでの距離が円錐の外側半径以内かを判定</li>
-<li><strong>フェード</strong>：内側半径（外側の70%）〜外側半径の範囲で <code>smoothstep</code> によるグラデーション</li>
-<li><strong>ディザリング</strong>：4×4 Bayerパターンを用いてピクセルを間引き、透過を表現</li>
-</ol>
-<p>これにより、プレイヤーと重なっている部分だけをピンポイントで透過でき、不要な半透明化が発生しなくなりました。<br>
-また、ディザリングはGBufferパスでピクセルを <code>clip()</code> で破棄するだけなので、<strong>ディファードレンダリングとの相性が良い</strong>という利点もあります。</p>
+<p>カメラとプレイヤーの間の遮蔽物を<strong>ディザリング</strong>で透過させました。最初のスイープテストによる検出では、オブジェクト全体や足元のオブジェクトまで半透明になったため、<code>RenderToGBuffer.fx</code> 内でカメラ→プレイヤーの円錐に入るピクセルだけを透過する方式に変えました。</p>
+<table>
+<thead>
+<tr>
+<th>工夫</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>フラグメントがカメラとプレイヤーの間にあるかを前後判定</td>
+<td>足元など手前以外のオブジェクトを透過しない</td>
+</tr>
+<tr>
+<td>視線からの距離が外側半径以内かで円錐内判定</td>
+<td>遮蔽している部分だけをピクセル単位で透過</td>
+</tr>
+<tr>
+<td>内側半径（外側の70%）〜外側半径を <code>smoothstep</code> で補間</td>
+<td>透過の境界をフェード</td>
+</tr>
+<tr>
+<td>4×4 Bayerパターンでピクセルを間引き、<code>clip()</code> で捨てる</td>
+<td>ディファードレンダリングと相性が良い</td>
+</tr>
+</tbody>
+</table>
 <p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
 <hr>
 <h3 id="足跡デカールとディスクリプタヒープの上限">足跡デカールとディスクリプタヒープの上限</h3>
 <img src="Assets/Footprint.gif" width="600">
-<p>群れが通った跡を残すため、地面に足跡を投影するデカールを実装しました。板ポリ1枚を地形の法線に沿わせて置き、細かい凹凸はシェーダー側でハイトマップをサンプリングして切り抜いています。実装そのものより、<strong>枚数を増やそうとして頭を打った上限</strong>のほうが学びが大きかった機能です。</p>
-<h4 id="1-プールを種類ごとに分ける">1. プールを種類ごとに分ける</h4>
-<p>そもそも足跡が重いと気づいたのは、フレームレートの落ち込みを Visual Studio のパフォーマンスプロファイラで追ったときです。ホットパスを開くと、<strong>CPU時間の約29%が足跡の生成に消えている</strong>ことが一目で分かりました。</p>
+<p>地面に足跡を投影する<strong>デカール</strong>を実装しました。枚数を増やす過程で当たった上限から、多くを学びました。</p>
+<table>
+<thead>
+<tr>
+<th>問題</th>
+<th>原因</th>
+<th>対策・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU時間の約29%をデカールのモデル再初期化が占める</td>
+<td>64枚の共有プールで種類違いの使い回しが起き、条件 <code>m_kind != kind</code> が真に。1回約10msの再初期化が118秒のステージで314回発生</td>
+<td>種類別プールにして解消</td>
+</tr>
+<tr>
+<td>フィーバー時にクラッシュ</td>
+<td>シェーダー可視ディスクリプタヒープの総数上限（≒4096）。デカール1枚がヒープを1個占有し、フィーバー時は全体で約3590個に達していた</td>
+<td>枠は100個強のため、合計104枚（雪64・草8・岩8・クマ24）で確定</td>
+</tr>
+<tr>
+<td>初期化によるヒッチ</td>
+<td>1枚約8msの初期化をプレイ中に行うとヒッチ、一括で行うとロード画面が約2秒止まる</td>
+<td>ロード中の <code>DecalPrewarm</code> で1フレーム6枚ずつ全スロットを事前初期化</td>
+</tr>
+<tr>
+<td>足跡が見えない</td>
+<td>濃さではなく色が原因で、淡い氷面に溶けていた</td>
+<td>濃い青に変え、枚数はそのままで見えるように</td>
+</tr>
+</tbody>
+</table>
+<p>プロファイラで <code>ModelRender::InitFromLoaded</code>（29.03%）が原因と判明しました。</p>
 <img src="Assets/profiler2.png" width="900">
-<p><code>ChildPenguin::Update</code> の下の <code>CharacterBase::UpdateFootprints</code> が 29.21%、そのほぼ全部が <code>DecalManager::SpawnFootprint</code> → <code>Decal::Spawn</code> に流れ込み、最終的に <code>ModelRender::InitFromLoaded</code>（29.03%）で消費されています。つまり足跡の<strong>描画</strong>ではなく、デカールの<strong>モデル初期化</strong>が犯人でした。</p>
 <img src="Assets/profiler1.png" width="900">
-<p>該当箇所まで降りると、<code>Decal::Spawn</code> の先頭の再初期化条件 <code>if (!m_isModelInited || m_kind != kind)</code> に行き当たります。内訳は <code>InitShadowModel</code> が 17.20%、<code>BeastModel::Init</code> が 6.45% で、モデルとシャドウモデルを丸ごと作り直しているコストです。</p>
-<p>原因はプールの持ち方でした。最初は全種類（雪・草・岩・クマ）で1本の64枚プールを共有していたため、スロットが別の種類に使い回されるたびにこの条件が真になり、<code>ModelRender::InitFromLoaded</code> を呼び直していました。<strong>実測で1回あたり約10ms、Normalステージ118秒で314回</strong>発生しています。</p>
-<p>種類ごとにプールを分けると「スロットの種類が変わる」こと自体が起きなくなり、作り直しは<strong>スロットごとの初回1回だけ</strong>になります。枚数配分は実測に基づき、子ペンギンの大半が歩く雪面へ厚く割り当てました。</p>
-<h4 id="2-枚数の上限を決めていたのは見た目ではなくヒープ数だった">2. 枚数の上限を決めていたのは見た目ではなくヒープ数だった</h4>
-<p>見栄えを良くするため枚数を増やしたところ、<strong>フィーバータイムでクラッシュ</strong>しました。原因はVRAM不足ではなく、<strong>シェーダー可視ディスクリプタヒープの総数上限</strong>です。</p>
-<ul>
-<li>デカール1枚がヒープを1個占有する</li>
-<li>フィーバー時はゲーム全体で約3590個に達している</li>
-<li>ドライバは<strong>生存4021個の時点で <code>CreateDescriptorHeap</code> に失敗</strong>した（≒4096が上限）</li>
-</ul>
-<p>つまりデカールに使える枠は100個強しかなく、合計384枚にした時点で上限を超えていました。最終的に<strong>合計104枚</strong>（雪64・草8・岩8・クマ24）で確定しています。これ以上増やすにはヒープを共有するインスタンシング化が必要で、次の課題として残しました。</p>
-<p>この上限は仕様書のどこにも書かれておらず、<code>g_numDescriptorHeapLive</code> という生存ヒープ数のカウンタをエンジンに追加して初めて見えるようになった数字です。</p>
-<h4 id="3-初期化をロード中に済ませる">3. 初期化をロード中に済ませる</h4>
-<p>デカール1枚の初期化には約8msかかります。プレイ中の初回スポーンに任せると、その瞬間にヒッチが出ます。かといってロード時に一括初期化すると約2秒フレームが止まります。</p>
-<p>そこでロードフェーズに <code>DecalPrewarm</code> を追加し、<strong>1フレーム6枚ずつ</strong>全スロットを事前初期化するようにしました。ロード画面のアニメーションを止めずに、プレイ中のヒッチも消せます。</p>
-<h4 id="4-見えない原因は濃さではなく色だった">4. 見えない原因は濃さではなく色だった</h4>
-<p>枚数を増やしても足跡が見えず、当初は不透明度や枚数の問題だと考えていました。実際の原因は<strong>色</strong>で、流氷原の淡い氷面に対して足跡も淡色だったため、地面に完全に溶けていました。濃い青へ変更したところ、枚数はそのままで一気に視認できるようになりました。生存時間3.5秒・フェードアウト1秒で、群れの軌跡が尾を引くように見えます。</p>
 <p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
 <hr>
 <h3 id="ロード時間の短縮時分割ロードとシェーダーキャッシュ">ロード時間の短縮（時分割ロードとシェーダーキャッシュ）</h3>
-<p>ステージ開始時にロード画面が<strong>5〜6秒フリーズ</strong>し、ローディングアイコンのアニメーションまで止まるため、ハングしたように見える状態でした。</p>
-<h4 id="まず犯人を特定する計測を入れる">まず犯人を特定する計測を入れる</h4>
-<p>ロードはフェーズ分けされたステートマシンで進むため、<strong>1フレームの処理時間が50msを超えたフェーズだけ</strong>をフェーズ名つきで <code>Logs/load_trace.txt</code> へ記録するようにしました。推測せずに済むよう、最初に計測を用意しています。</p>
-<p>これで犯人が判明しました。</p>
+<p>ステージ開始時の5〜6秒のフリーズを、計測で原因を特定したうえで<strong>最大510msに短縮</strong>しました。</p>
 <table>
 <thead>
 <tr>
-<th>原因</th>
-<th>一括実行時のコスト</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>シェーダーの実行時コンパイル</td>
-<td>1シェーダーあたり数百ms</td>
-</tr>
-<tr>
-<td>地形の初期化</td>
-<td>約1.5秒</td>
-</tr>
-<tr>
-<td>ミニマップアイコンの生成（ミニマップは後に削除）</td>
-<td>約1.3秒</td>
-</tr>
-<tr>
-<td>BGMの初回再生（16MBの同期読み込み）</td>
-<td>約1.3秒</td>
-</tr>
-<tr>
-<td>デカールの事前初期化</td>
-<td>約2秒</td>
-</tr>
-</tbody>
-</table>
-<h4 id="対策1シェーダーのディスクキャッシュ">対策1：シェーダーのディスクキャッシュ</h4>
-<p>コンパイル済みバイトコードを <code>ShaderCache/</code> へ保存し、次回以降は実行時コンパイルを丸ごとスキップします。キャッシュの有効性は <strong><code>Assets/shader</code> 以下すべての最終更新時刻の最大値</strong>で判定しています。fx本体のmtimeだけを見るとincludeヘッダーの編集を検知できないため、フォルダ全体で見る方式にしました。</p>
-<p>これにより「.fxを直して再起動するだけで反映される」という開発フローを壊さずに済んでいます（シェーダーを1つでも編集すると全キャッシュが自動的に無効化されるため）。</p>
-<p>なお、後日のコードレビューで<strong>書きかけのキャッシュを読んでしまう欠陥</strong>が見つかりました。初回起動中にプロセスを終了させると中途半端な <code>.cso</code> が残り、次回以降それを読んでパイプラインステートの作成に失敗し、<code>ShaderCache/</code> を手で消すまで起動できなくなります。ヘッダーにバイトコードのサイズを持たせて読み込み時に照合し、保存は一時ファイルへ書いてから差し替える方式に修正しました。</p>
-<h4 id="対策2重い初期化を時分割ステートマシンにする">対策2：重い初期化を時分割ステートマシンにする</h4>
-<p>地形の初期化を、1フレームあたり50ms以下に収まる単位へ分割しました。</p>
-<ol>
-<li>ハイトマップ・スプラットマップの読み込み</li>
-<li>メッシュ生成</li>
-<li><strong>テクスチャを1フレーム1枚ずつ</strong>読み込む（1枚約40ms・全11枚）</li>
-<li>物理コリジョンの構築</li>
-<li><strong>チャンク別のModelRenderを25msの時間予算内で数個ずつ</strong>初期化</li>
-</ol>
-<p>同じ考え方で、当時あったミニマップのアイコンも1フレーム16個ずつ生成していました。BGMは、ロード開始と同時に<strong>別スレッドでファイル読みだけを済ませて</strong>OSのファイルキャッシュに載せておき、本番の同期ロードがキャッシュヒットになるようにしました。</p>
-<h4 id="結果">結果</h4>
-<p>フリーズは5〜6秒から<strong>最大510ms</strong>（実測）まで下がり、ローディングアイコンが最後まで回り続けるようになりました。ロード時間の合計自体はほぼ変わっていませんが、「止まっている」のか「進んでいる」のかがプレイヤーに伝わる状態になっています。</p>
-<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
-<hr>
-<h3 id="gpuデバイスロストの原因調査dred">GPUデバイスロストの原因調査（DRED）</h3>
-<p>統合作業中、<strong>2周目以降のステージで必ずクラッシュする</strong>問題が発生しました。厄介だったのは、落ちる場所が毎回違うことです。</p>
-<table>
-<thead>
-<tr>
-<th>現象</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>DescriptorHeap::Commit</code> でabort</td>
-</tr>
-<tr>
-<td>フィーバー開始時に <code>OceanMesh::DispatchWaveCS</code> でアクセス違反</td>
-</tr>
-<tr>
-<td>ステージ開始直後に <code>IndexBuffer::Copy</code> でアクセス違反</td>
-</tr>
-</tbody>
-</table>
-<p>いずれも<strong>デバイスロストの巻き添え</strong>で、GPUが死んだ後に触ったAPIがそれぞれの場所で失敗していただけでした。落ちた場所を追っても原因には辿り着きません。</p>
-<h4 id="調査基盤を先に作る">調査基盤を先に作る</h4>
-<p>そこでDirectX 12の <strong>DRED（Device Removed Extended Data）</strong> を使った調査基盤を実装しました。</p>
-<table>
-<thead>
-<tr>
-<th>何を</th>
+<th>段階</th>
 <th>内容</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>DREDの常時有効化</td>
-<td>デバイス作成<strong>前</strong>に auto-breadcrumbs / page fault / breadcrumb context を有効化</td>
+<td>問題</td>
+<td>ステージ開始時に5〜6秒フリーズする</td>
 </tr>
 <tr>
-<td>デバイスロストレポート</td>
-<td>理由コード・VRAM使用量・<strong>全コマンド履歴（命令名つき）</strong>・ページフォルト情報をファイルへ書き出す</td>
+<td>計測</td>
+<td>50msを超えたフェーズだけを <code>Logs/load_trace.txt</code> に記録</td>
 </tr>
 <tr>
-<td>Mapガード</td>
-<td>各種バッファのMap失敗時に、即死せず必ずレポートを書く</td>
+<td>原因</td>
+<td>シェーダーの実行時コンパイル（1つ数百ms）、地形の初期化（約1.5秒）、ミニマップアイコン生成（約1.3秒、後に削除）、BGMの初回再生（16MB同期読み、約1.3秒）、デカールの事前初期化（約2秒）</td>
 </tr>
 <tr>
-<td>フレーム毎の検知</td>
-<td><code>BeginRender</code> / <code>EndRender</code> で <code>GetDeviceRemovedReason</code> をチェック</td>
+<td>対策1</td>
+<td>コンパイル済みバイトコードを <code>ShaderCache/</code> に保存。<code>Assets/shader</code> 全体の最新mtimeでincludeの編集も検知し、書きかけ <code>.cso</code> で起動不能になる欠陥はサイズ照合と一時ファイル経由の保存で修正</td>
 </tr>
 <tr>
-<td>パス名・モデル名マーカー</td>
-<td>描画パス名とモデル名をコマンドリストへ刻み、DREDのパンくずに残す</td>
+<td>対策2</td>
+<td>地形の初期化を1フレーム50ms以下の時分割ステートマシンに分割（テクスチャは1フレーム1枚ずつ・1枚約40ms・全11枚、チャンク別ModelRenderは25msの予算内で数個ずつ）</td>
 </tr>
 <tr>
-<td>自動プレイ</td>
-<td>環境変数で全難易度を無入力周回するソークテストモード</td>
+<td>対策3</td>
+<td>BGMを別スレッドで先読みし、OSのファイルキャッシュに載せる</td>
+</tr>
+<tr>
+<td>結果</td>
+<td>フリーズは最大510msに。ロード合計時間はほぼ同じですが、アイコンが最後まで回り「進んでいる」と伝わるようになった</td>
 </tr>
 </tbody>
 </table>
-<h4 id="レポートから原因を絞り込む">レポートから原因を絞り込む</h4>
-<p>出力されたレポートは次を示していました。</p>
-<ul>
-<li>理由は <code>DXGI_ERROR_DEVICE_HUNG</code>（TDRタイムアウト）。<strong>VRAMは3.9/7.2GBで枯渇ではなく</strong>、ページフォルトの記録もない</li>
-<li>ハング地点はフォワードパスの連続ドローの途中</li>
-<li>そして決め手が、<strong>そのドロー列にモデル名マーカーが付いていない</strong>こと</li>
-</ul>
-<p>モデル描画には必ずマーカーを刻んでいるので、マーカーの無いドロー＝<code>ModelRender</code> を経由しない描画、つまり<strong>デカール</strong>だと特定できました。</p>
-<h4 id="原因と修正">原因と修正</h4>
-<p>デカールはモデル初期化時に<strong>そのステージの地形ハイトマップのSRV</strong>をバインドします。ところが再初期化の条件が「未初期化 or 種類違い」だけだったため、プロセス寿命を持つプールがステージ2以降も<strong>破棄済みテクスチャのSRVを握ったまま</strong>描画していました。GPUが解放済みメモリを読み、TDRに至っていたわけです。</p>
-<p>皮肉なことに、これは前述の<strong>プール分割の副作用</strong>でした。分割前は種類が切り替わるたびに再初期化が走っていたため（1プレイ314回）、偶然SRVが張り直されて問題が隠れていたのです。</p>
-<p>修正は、地形情報に<strong>世代番号</strong>を持たせ、世代が変わっていたら種類が同じでも再初期化する方式にしました。ポインタ比較ではなく世代番号にしたのは、解放されたアドレスが再利用されると同一と誤判定し得るためです。あわせて、シーン破棄時に<strong>地形の破棄より前に</strong>全デカールを止める処理を追加しました。</p>
-<p>この調査の過程で、<code>ChildPenguinManager</code> のデストラクタが生存中の子ペンギンを解放しておらず、<strong>1周ごとに最大164体分のリソースがリークしていた</strong>バグも見つかりました。1起動1ステージの運用では発覚しなかった、プロジェクト初期からのバグです。</p>
-<p>計測基盤はそのまま残していますが、マーカーの発行は毎ドローのコストになるため、後日のレビューで環境変数による切り替えに変更しました。</p>
+<p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
+<hr>
+<h3 id="gpuデバイスロストの原因調査dred">GPUデバイスロストの原因調査（DRED）</h3>
+<p>2周目以降で必ず起きるクラッシュを、DirectX 12 の <strong>DRED</strong> で調査基盤を作って特定しました。落ちる場所は毎回違い、いずれもデバイスロストの巻き添えでした。</p>
+<table>
+<thead>
+<tr>
+<th>段階</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>問題</td>
+<td><code>DescriptorHeap::Commit</code> でabort、フィーバー開始時に <code>OceanMesh::DispatchWaveCS</code> でアクセス違反、ステージ開始直後に <code>IndexBuffer::Copy</code> でアクセス違反</td>
+</tr>
+<tr>
+<td>調査基盤</td>
+<td>デバイス作成<strong>前</strong>に breadcrumbs / page fault を有効化し、理由・VRAM・全コマンド履歴・ページフォルトをレポート出力（Map失敗時も必ず書く）。<code>BeginRender</code> / <code>EndRender</code> で <code>GetDeviceRemovedReason</code> を毎フレーム確認し、描画パス名とモデル名をパンくずに残す。環境変数で全難易度を無入力周回する自動プレイも用意</td>
+</tr>
+<tr>
+<td>絞り込み</td>
+<td>理由は <code>DXGI_ERROR_DEVICE_HUNG</code>（TDR）、VRAMは3.9/7.2GBで枯渇ではない。モデル名マーカーの無いドローでハングしており、<code>ModelRender</code> を通らないデカールと特定</td>
+</tr>
+<tr>
+<td>原因</td>
+<td>デカールが破棄済み地形テクスチャのSRVを握ったまま描画していた。プール分割前は314回の再初期化で偶然隠れていた</td>
+</tr>
+<tr>
+<td>対策</td>
+<td>地形に世代番号を持たせ、変われば再初期化（アドレス再利用の誤判定を防ぐため）</td>
+</tr>
+<tr>
+<td>副産物</td>
+<td>1周ごと最大164体分の子ペンギンのリークも発見</td>
+</tr>
+</tbody>
+</table>
 <p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
 <hr>
 <h2 id="6-開発プロセスボツ案">6. 開発プロセス・ボツ案</h2>
 <h3 id="未使用機能">未使用機能</h3>
-<p>実装はしていますが、今作では使用していない機能です。</p>
+<p>実装済みですが、今作では使っていない機能です。</p>
 <h4 id="リムライト">リムライト</h4>
-<p><code>DeferredLighting.fx</code> 内に実装されており、ディレクションライトの計算結果に加算する形で組み込まれています。<br>
-現在は強度パラメータを調整することで無効化しています。</p>
+<p><code>DeferredLighting.fx</code> で、ディレクションライトの結果に加算する形で実装しています。現在は強度パラメータで無効化しています。</p>
 <h4 id="トゥーンシェーディング陰の段差">トゥーンシェーディング（陰の段差）</h4>
-<p><code>toon.fx</code> として実装されており、陰の段階数・閾値・段ごとの色を個別に設定できます。<code>ModelRender</code> の設定でモデル単位に有効化できますが、陰がくっきり段になる見た目が今作の絵本調のアートスタイルに合わなかったため、使用していません。</p>
-<p>なお、当初は輪郭線もこのトゥーン機能の一部で、<strong>トゥーンを有効にしないと輪郭線も使えない</strong>構造でした。輪郭線だけは視認性の面で必要だったため、後から本体の描画経路から切り離しています（<a href="#%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%81%AE%E3%82%A2%E3%82%A6%E3%83%88%E3%83%A9%E3%82%A4%E3%83%B3">キャラクターのアウトライン</a>）。そちらは実際に使用しています。</p>
+<p><code>toon.fx</code> に実装し、陰の段階数・閾値・段ごとの色を設定でき、<code>ModelRender</code> からモデル単位で有効化できます。<strong>陰がくっきり段になる見た目が絵本調のアートに合わなかった</strong>ため、使っていません。</p>
+<p>当初は輪郭線もトゥーンの一部で、トゥーンを有効にしないと使えませんでした。輪郭線は視認性のために必要だったので、描画経路から切り離して使っています（<a href="#%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%81%AE%E3%82%A2%E3%82%A6%E3%83%88%E3%83%A9%E3%82%A4%E3%83%B3">キャラクターのアウトライン</a>）。</p>
 <h3 id="遊びを絞るために削除した機能">遊びを絞るために削除した機能</h3>
 <p>遊びの中心を「子ペンギンを集めて、敵から守る」に絞るため、画面の情報と操作を減らしました。以下は、そのために削除した機能の技術解説です。</p>
 <table>
 <thead>
 <tr>
 <th>削除した機能</th>
+<th>内容</th>
+<th>技術的なポイント</th>
 <th>代わりにしたこと</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ウルト（陣形の必殺技）と陣形「円陣」</td>
+<td><a href="#%E3%82%A6%E3%83%AB%E3%83%88%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0">ウルト</a>（と陣形「円陣」）</td>
+<td>陣形ごとの必殺技</td>
+<td>陣形と同じ効果チェーンを流用。アイコンの形を保って塗り上がるゲージシェーダー</td>
 <td>陣形を3つに絞り、<a href="#%E9%99%A3%E5%BD%A2%E3%81%AE%E6%BC%94%E5%87%BA%E3%81%A8%E3%81%AF%E3%81%90%E3%82%8C%E3%81%9F%E5%AD%90%E3%81%AE%E8%BF%8E%E3%81%88">陣形ごとの効果と演出</a>をはっきりさせた</td>
 </tr>
 <tr>
-<td>サブカメラ（小窓）・危険矢印</td>
+<td><a href="#%E3%82%B5%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9%E5%B0%8F%E7%AA%93%E6%8F%8F%E7%94%BB">サブカメラ（小窓）</a></td>
+<td>狙われた子ペンギンを別視点の小窓に映す</td>
+<td>ビュー単位で描画パスを回す <code>RenderViewContext</code></td>
 <td><a href="#%E6%95%B5%E3%81%AE%E5%9B%9E%E3%82%8A%E8%BE%BC%E3%81%BF%E6%AD%A3%E9%9D%A2%E3%81%8B%E3%82%89%E8%A5%B2%E3%82%8F%E3%81%9B%E3%82%8B">敵が正面へ回り込んでから襲う</a>ようにした</td>
 </tr>
 <tr>
-<td>初回操作ヒント</td>
+<td><a href="#%E5%8D%B1%E9%99%BA%E7%9F%A2%E5%8D%B0ui">危険矢印UI</a></td>
+<td>狙われた子ペンギンの方向を矢印で示す</td>
+<td>画面の内外で矢印を自動で切り替え。定数をヘッダーに一元化</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><a href="#%E5%88%9D%E5%9B%9E%E6%93%8D%E4%BD%9C%E3%83%92%E3%83%B3%E3%83%88">初回操作ヒント</a></td>
+<td>操作を初めて使う場面でヒントを表示</td>
+<td>状況をきっかけに1回だけ表示。文字は画面に固定して酔いを防ぐ</td>
 <td>操作自体を減らした（ジャンプの削除、<a href="#%E8%87%AA%E5%8B%95%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89">スライドの自動化</a>）</td>
 </tr>
 </tbody>
 </table>
 <p>このほか、ミニマップ、ジャンプ、甘えん坊の子ペンギンが親を遅くする仕組みも削除しています。</p>
-<h3 id="ウルトシステム">ウルトシステム</h3>
+<details class="feature" id="ウルトシステム">
+<summary>ウルトシステム</summary>
 <table>
 <thead>
 <tr>
@@ -2445,7 +2436,9 @@ float4 color = float4(tint.rgb, tint.a * texAlpha);
 <p>テクスチャのアルファ値（アイコンの形）はそのまま活かしつつ、UV.y方向のしきい値を <code>smoothstep</code> で滑らかにブレンドすることで、スケールを変えずにアンチエイリアスのかかった塗り分けを実現しています。BeastEngine側には対応する <code>LinearFillGaugeRender</code>（<code>IRenderer</code> 派生）を追加し、ゲーム側からは <code>UIParts.h</code> の <code>UILinearFillGauge</code> を通して他のUI部品と同じ感覚で <code>SetFillAmount()</code> を呼ぶだけで使えるようにしました。</p>
 <p>ウルト発動時には、カメラが注視点へ一瞬寄って戻る<strong>パンチイン</strong>（7%・0.3秒）をスローモーション・ラジアルブラーと同時に発火させ、「タメ」の瞬間を作っていました（<a href="#%E3%82%B2%E3%83%BC%E3%83%A0%E3%82%AB%E3%83%A1%E3%83%A9%E8%BA%8D%E5%8B%95%E6%84%9F%E3%81%A8%E9%85%94%E3%81%84%E5%AF%BE%E7%AD%96">ゲームカメラ</a>）。</p>
 <p>ウルトの削除に伴い <code>UltController</code> とウルト用UIは削除しました。<code>LinearFillGauge.fx</code> とその描画クラスはエンジン側に残っていますが、現在は使っていません。</p>
-<h3 id="サブカメラ小窓描画">サブカメラ（小窓描画）</h3>
+</details>
+<details class="feature" id="サブカメラ小窓描画">
+<summary>サブカメラ（小窓描画）</summary>
 <p>※ ゲームからは削除しましたが、ビュー単位で描画パスを回す <code>RenderViewContext</code> / <code>ExecuteViewPass()</code> の構成はエンジンに残っています。</p>
  <img src="Assets/SubCamera.gif" width="600">
 <p>シロクマに狙われた子ペンギンを別視点で映す<strong>ピクチャー・イン・ピクチャー</strong>（小窓）を実装しました。</p>
@@ -2461,7 +2454,9 @@ float4 color = float4(tint.rgb, tint.a * texAlpha);
 <h4 id="subcameramanagerによる制御">SubCameraManagerによる制御</h4>
 <p><code>SubCameraManager</code> は <code>CameraSystem</code> に対してサブカメラの生成・破棄を指示するとともに、小窓スプライトのスライドイン・アウトアニメーションを管理します。<br>
 ポーズ画面表示中は <code>SetRenderingBlocked(true)</code> で描画をスキップし、タイトル遷移時は <code>ForceEnd()</code> でアニメーションを省いて即時消去できるようにしました。</p>
-<h3 id="危険矢印ui">危険矢印UI</h3>
+</details>
+<details class="feature" id="危険矢印ui">
+<summary>危険矢印UI</summary>
 <p>映像は<a href="#%E3%82%B5%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9%E5%B0%8F%E7%AA%93%E6%8F%8F%E7%94%BB">サブカメラ</a>の節と同じです。</p>
 <p>シロクマに狙われている子ペンギンをプレイヤーに知らせるため、<strong>危険矢印UI</strong>を実装しました。<br>
 ターゲットがカメラのフラスタム内にいるか外にいるかで、矢印の種類と配置を自動的に切り替えます。</p>
@@ -2476,7 +2471,9 @@ float4 color = float4(tint.rgb, tint.a * texAlpha);
 <h4 id="dangerarrowcalcによる定数の一元管理">DangerArrowCalcによる定数の一元管理</h4>
 <p>矢印の配置計算に使う定数（円半径・オフセット・回転角）と計算関数は <code>DangerArrowCalc.h</code> に分離しました。<br>
 <code>DangerArrowSystem</code> と <code>TutorialController</code> の両方がこのヘッダーを参照することで、<strong>チュートリアルの矢印と実戦の矢印が常に同じ位置・角度で表示される</strong>ことを保証しています。</p>
-<h3 id="初回操作ヒント">初回操作ヒント</h3>
+</details>
+<details class="feature" id="初回操作ヒント">
+<summary>初回操作ヒント</summary>
 <p>遊び方を伝えるためにチュートリアルステージを用意していましたが、本編と別の場所で操作を説明しても覚えてもらえず、かつ本編に入る前に離脱される問題がありました。そこで、<strong>その操作を使うべき状況が初めて発生した瞬間</strong>にボタンアイコンと短文をポップ表示する仕組みへ置き換えました。</p>
 <table>
 <thead>
@@ -2508,17 +2505,16 @@ float4 color = float4(tint.rgb, tint.a * texAlpha);
 <p>表示位置は<strong>画面中央上部に固定</strong>しています。当初はヒントを対象キャラクターの頭上に出そうとしましたが、動くものに追従する文字は読もうとして目で追うことになり、映像酔いの原因になります。読ませる文字は画面に固定する、というルールをここで決めました。</p>
 <p>なお、この作業中に「そっと歩く」の到達可能距離が実質機能していないことが分かりました。ヒントの発生距離を決めるために実測したところ、走って近づくとシロクマは350前後で起きてしまい、当時の判定距離200には<strong>そもそも到達できなかった</strong>ためです。判定距離を600へ広げ、ヒントの発生距離と揃えました。</p>
 <p>このヒントシステムが機能することを確認したうえで、<strong>チュートリアルステージは削除しました</strong>（<a href="#%E3%83%9C%E3%83%84%E3%81%AB%E3%81%97%E3%81%9F%E6%A9%9F%E8%83%BD">開発プロセス・ボツ案</a>）。</p>
+</details>
 <h3 id="ボツにした機能">ボツにした機能</h3>
 <h4 id="チュートリアルステージ">チュートリアルステージ</h4>
-<p>本編とは別に、専用ステージで操作を順に説明するチュートリアルを実装していました。ステージ内の各所に解説ウィンドウを置き、かまくら・シロクマ・渦潮・子ペンギンの各タイプへ近づくと説明が出る作りです。</p>
-<p>しかし試遊で次の問題が見えてきました。</p>
+<p>専用ステージで、かまくら・シロクマ・渦潮・子ペンギンの各タイプに近づくと解説ウィンドウが出るチュートリアルを作っていました。試遊で次の問題が分かり、ボツにしました。</p>
 <ul>
-<li>本編と別の場所で説明されても操作が身につかない</li>
-<li>チュートリアルの途中で飽きて、本編へ入る前に離脱される</li>
-<li>説明を読むためにゲームが止まるので、テンポが悪い</li>
+<li>本編と別の場所で説明されても、操作が身につかない</li>
+<li>途中で飽きて、本編に入る前に離脱される</li>
+<li>説明を読む間ゲームが止まり、テンポが悪い</li>
 </ul>
-<p>そこで「教えてから遊ばせる」のではなく「<strong>遊んでいる最中に、必要になった瞬間だけ教える</strong>」方針へ切り替え、<a href="#%E5%88%9D%E5%9B%9E%E6%93%8D%E4%BD%9C%E3%83%92%E3%83%B3%E3%83%88">初回操作ヒント</a>を実装しました。ヒントが機能することを確認したうえで、チュートリアルステージは専用シーン・進行制御・解説ウィンドウ・専用アセットごと削除しています。</p>
-<p>なお、タイトルとポーズメニューから開ける「あそびかた」のルール説明画面は別機能なので、こちらは残しています。</p>
+<p>「教えてから遊ばせる」のをやめ、「<strong>遊んでいる最中に、必要になった瞬間だけ教える</strong>」<a href="#%E5%88%9D%E5%9B%9E%E6%93%8D%E4%BD%9C%E3%83%92%E3%83%B3%E3%83%88">初回操作ヒント</a>に置き換えました。ヒントが機能することを確かめてから、専用シーン・進行制御・解説ウィンドウ・専用アセットごと削除しています。タイトルとポーズメニューの「あそびかた」画面は別機能なので残しています。</p>
 <p><a href="#%E7%9B%AE%E6%AC%A1">⇑目次に戻る</a></p>
 
 </body>
