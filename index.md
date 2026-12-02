@@ -308,6 +308,7 @@ p > a[href*="%E7%9B%AE%E6%AC%A1"]:hover {
 説明資料：https://takebayashinaoya.github.io/PENTAKT_Portfolio.github.io/  
 紹介動画：https://youtu.be/0BpBAXA8obM  
 ソースコード：https://github.com/TakebayashiNaoya/ProjectBeast  
+ROM：https://github.com/TakebayashiNaoya/ProjectBeast/releases/tag/v1.2.0  
 
 ---
 
