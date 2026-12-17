@@ -337,6 +337,7 @@ ROM：[https://github.com/TakebayashiNaoya/ProjectBeast/releases/tag/v1.2.0](htt
   - [作品概要](#作品概要)
   - [受賞](#受賞)
   - [ゲーム内容](#ゲーム内容)
+  - [操作方法](#操作方法)
   - [担当ソースコード](#担当ソースコード)
 - [2. Physics実装](#2-physics実装)
   - [GhostBody](#ghostbody)
@@ -400,6 +401,27 @@ ROM：[https://github.com/TakebayashiNaoya/ProjectBeast/releases/tag/v1.2.0](htt
 
  <img src="Assets/InGame.png" width="600">
  <img src="Assets/Result.png" width="600">
+
+[⇑目次に戻る](#目次)
+
+### 操作方法
+
+Xboxのコントローラーとキーボードで遊べます。
+
+ <img src="Assets/Controls_Pad.png" width="760">
+ <img src="Assets/Controls_Keyboard.png" width="760">
+
+| 操作 | パッド（Xbox） | キーボード |
+|---|---|---|
+| 移動（浅く倒すとしのび足、深く倒すとダッシュ） | 左スティック | WASD（いつもダッシュ） |
+| カメラ | 右スティック | 矢印キー |
+| かまくらに入る・出る、メニューの決定 | A | J |
+| 散った子ペンギンを呼び集める、イベントのスキップ | Y | I |
+| 戻る | B | K |
+| 陣形の切り替え（前 / 次） | LB / RB | B / 7 |
+| ポーズ | メニュー / ビュー | Enter / Space |
+
+コントローラーをつないでいる間は、キーボードは効きません。
 
 [⇑目次に戻る](#目次)
 
